@@ -1,0 +1,365 @@
+{
+ "format": "avg-plan",
+ "version": 1,
+ "plans": [
+  {
+   "name": "R-KA 01 · Kraftausdauer am Berg 4×5 min",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Großer Gang, im Sitzen, niedrige Trittfrequenz. Abfahrt locker. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-KA 01",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ka",
+       "sets": 4,
+       "reps": "5 min",
+       "rest": 300,
+       "load": "K3, 50–60 U/min",
+       "note": "im Sitzen"
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-KA 02 · Kraftausdauer 6×4 min",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Wie R-KA 01, mehr Wiederholungen. Auf der Rolle mit großem Gang möglich. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-KA 02",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ka",
+       "sets": 6,
+       "reps": "4 min",
+       "rest": 240,
+       "load": "K3, 50–60 U/min",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-TE 01 · Tempo 3×8 min",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Zügige Abschnitte, gleichmäßig. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-TE 01",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga2",
+       "sets": 3,
+       "reps": "8 min",
+       "rest": 240,
+       "load": "GA2",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-TE 02 · Tempo 2×15 min",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Längere Tempoabschnitte, gute Vorbereitung auf das Wettkampftempo. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-TE 02",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga2",
+       "sets": 2,
+       "reps": "15 min",
+       "rest": 300,
+       "load": "GA2",
+       "note": "Aero-Position halten"
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-TE 03 · Rolle: Intervalle 5×3 min",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Harte Intervalle auf der Rolle. Nur ausgeruht. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-TE 03",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_kadenz",
+       "sets": 3,
+       "reps": "1 min",
+       "rest": 60,
+       "load": "hohe Trittfrequenz",
+       "note": "Aktivierung"
+      },
+      {
+       "id": "rad_int",
+       "sets": 5,
+       "reps": "3 min",
+       "rest": 180,
+       "load": "EB",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-TE 04 · Rolle: 30/30",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Kurze, harte Wechsel: 30 s hart, 30 s locker. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-TE 04",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_int",
+       "sets": 2,
+       "reps": "6 min",
+       "rest": 300,
+       "load": "EB",
+       "note": "6× (30 s hart / 30 s locker)"
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-SP 01 · Antritte und Grundlage",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Kurze Sprints mit voller Erholung, danach ruhige Grundlage. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-SP 01",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_sprint",
+       "sets": 6,
+       "reps": "15 s",
+       "rest": 165,
+       "load": "maximal",
+       "note": "aus mittlerem Tempo"
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "30 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-TT 01 · Zeitfahrtest 10 km",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Leistungstest alle 6–8 Wochen. Ergebnis im Leistungs-Check unter „10 km Rad“ eintragen. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-TT 01",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_sprint",
+       "sets": 2,
+       "reps": "15 s",
+       "rest": 120,
+       "load": "zügig",
+       "note": "Aktivierung"
+      },
+      {
+       "name": "Zeitfahren 10 km (Test)",
+       "category": "rad",
+       "description": "Nach dem Einfahren 10 km so gleichmäßig schnell wie möglich auf flacher, verkehrsarmer Strecke oder Rolle. Zeit im Leistungs-Check eintragen.",
+       "cues": [
+        "Gleichmäßig einteilen",
+        "Immer dieselbe Strecke"
+       ],
+       "sets": 1,
+       "reps": "10 km",
+       "rest": 0,
+       "load": "Test",
+       "note": "Zeit notieren",
+       "equipment": "Rad oder Rolle"
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

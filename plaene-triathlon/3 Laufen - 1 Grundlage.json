@@ -1,0 +1,262 @@
+{
+ "format": "avg-plan",
+ "version": 1,
+ "plans": [
+  {
+   "name": "L-GA 01 · Lauf-Geh-Wechsel (Einstieg)",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Für den Einstieg oder nach Verletzungspause. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-GA 01",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "zügig gehen",
+       "note": ""
+      },
+      {
+       "name": "Lauf-Geh-Wechsel",
+       "category": "lauf",
+       "description": "Abwechselnd 3 min locker laufen und 1 min zügig gehen. Ideal für den Einstieg oder nach einer Pause.",
+       "cues": [
+        "Laufabschnitte im Plaudertempo",
+        "Gehpause aktiv nutzen"
+       ],
+       "sets": 6,
+       "reps": "4 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "3 min Laufen + 1 min Gehen"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-GA 02 · 20 min Dauerlauf + Lauf-ABC",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Kurzer, ruhiger Lauf mit Technik. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-GA 02",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "dauerlauf",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "Plaudertempo"
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 3,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-GA 03 · 30 min Dauerlauf + Steigerungen",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Standardlauf im Grundlagentempo. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-GA 03",
+     "exercises": [
+      {
+       "id": "dauerlauf",
+       "sets": 1,
+       "reps": "30 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 4,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "calf",
+       "sets": 2,
+       "reps": "15 / Bein",
+       "rest": 45,
+       "load": "",
+       "note": "Prävention"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-GA 04 · 40 min Dauerlauf",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Ruhiger Dauerlauf, gern im Gelände auf weichem Untergrund. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-GA 04",
+     "exercises": [
+      {
+       "id": "dauerlauf",
+       "sets": 1,
+       "reps": "40 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "weicher Untergrund"
+      },
+      {
+       "id": "hip_flex",
+       "sets": 1,
+       "reps": "30 s / Seite",
+       "rest": 0,
+       "load": "",
+       "note": "Cool-down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-GA 05 · Langer Lauf 50 min",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Längster Lauf der Woche, sehr ruhig. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-GA 05",
+     "exercises": [
+      {
+       "id": "lauf_long",
+       "sets": 1,
+       "reps": "50 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "Plaudertempo"
+      },
+      {
+       "id": "hamstring",
+       "sets": 1,
+       "reps": "30 s / Seite",
+       "rest": 0,
+       "load": "",
+       "note": "Cool-down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-GA 06 · Langer Lauf 60–70 min",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Für Fortgeschrittene. Trinken mitnehmen, wenn es warm ist. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-GA 06",
+     "exercises": [
+      {
+       "id": "lauf_long",
+       "sets": 1,
+       "reps": "65 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "60–70 min nach Gefühl"
+      },
+      {
+       "id": "faszien",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-GA 07 · Fahrtspiel 25 min",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Lockere Tempowechsel nach Gefühl, macht Spaß in der Gruppe. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-GA 07",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_fahrt",
+       "sets": 1,
+       "reps": "25 min",
+       "rest": 0,
+       "load": "GA1–EB nach Gefühl",
+       "note": "z. B. Laternen, Hügel, Kurven"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

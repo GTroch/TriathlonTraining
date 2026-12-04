@@ -1,0 +1,200 @@
+{
+ "format": "avg-plan",
+ "version": 1,
+ "plans": [
+  {
+   "name": "L-TA 01 · Lauf-ABC und Prävention",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Technik und Kräftigung für Füße, Waden und Hüfte. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-TA 01",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 2,
+       "reps": "5 min",
+       "rest": 60,
+       "load": "",
+       "note": "Skippings, Anfersen, Hopserlauf, Seitgalopp"
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 4,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "calf",
+       "sets": 3,
+       "reps": "15 / Bein",
+       "rest": 30,
+       "load": "",
+       "note": "langsam absenken"
+      },
+      {
+       "id": "balance",
+       "sets": 2,
+       "reps": "30 s / Bein",
+       "rest": 15,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "side_plank",
+       "sets": 2,
+       "reps": "30 s / Seite",
+       "rest": 30,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "ankle_mob",
+       "sets": 1,
+       "reps": "10 / Seite",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-TA 02 · Fußgelenk und Sprungkraft",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Reaktive Sprünge für einen ökonomischen Laufstil. Nur gut aufgewärmt. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-TA 02",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "pogo",
+       "sets": 3,
+       "reps": "15",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "skater",
+       "sets": 3,
+       "reps": "6 / Seite",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "seil",
+       "sets": 3,
+       "reps": "60 s",
+       "rest": 30,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "dauerlauf",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "hip_flex",
+       "sets": 1,
+       "reps": "30 s / Seite",
+       "rest": 0,
+       "load": "",
+       "note": "Cool-down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-TA 03 · Koordination und Antritte",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Schnelle Füße mit Koordinationsleiter, kurze Sprints. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-TA 03",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "ladder",
+       "sets": 4,
+       "reps": "30 s",
+       "rest": 45,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "sprint10",
+       "sets": 4,
+       "reps": "1",
+       "rest": 75,
+       "load": "maximal",
+       "note": ""
+      },
+      {
+       "id": "dauerlauf",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 3,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

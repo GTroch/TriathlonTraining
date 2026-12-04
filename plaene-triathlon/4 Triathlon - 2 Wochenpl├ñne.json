@@ -1,0 +1,939 @@
+{
+ "format": "avg-plan",
+ "version": 1,
+ "plans": [
+  {
+   "name": "W 01 · Einsteiger-Woche (4 Einheiten)",
+   "sport": "k",
+   "weeks": 6,
+   "deload": 3,
+   "notes": "Wochenplan für das erste Triathlon-Jahr: je eine Einheit Schwimmen, Rad, Lauf und eine Koppel-Einheit. Dazwischen Ruhetage. Nach 3 Wochen eine leichtere Woche. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "Schwimmen – Technik",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "200 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_tech",
+       "sets": 6,
+       "reps": "50 m",
+       "rest": 20,
+       "load": "",
+       "note": "25 m Übung / 25 m Kraul"
+      },
+      {
+       "id": "sw_ga1",
+       "sets": 4,
+       "reps": "100 m",
+       "rest": 20,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "sw_aus",
+       "sets": 1,
+       "reps": "100 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Laufen – Dauerlauf",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "dauerlauf",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 3,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Rad – Grundlage",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "35 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Koppel – Rad + Lauf",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "koppel",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "W 02 · Aufbauwoche (6 Einheiten)",
+   "sport": "k",
+   "weeks": 8,
+   "deload": 4,
+   "notes": "Für Fortgeschrittene: 2× Schwimmen, 2× Rad, 2× Laufen inkl. Koppel. Harte Einheiten (EB, GA2) nicht an zwei Tagen hintereinander. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "Schwimmen – Technik & GA1",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "400 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_tech",
+       "sets": 8,
+       "reps": "50 m",
+       "rest": 20,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "sw_ga1",
+       "sets": 4,
+       "reps": "200 m",
+       "rest": 20,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "sw_aus",
+       "sets": 1,
+       "reps": "200 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Laufen – Intervalle",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 6,
+       "reps": "400 m",
+       "rest": 90,
+       "load": "EB",
+       "note": ""
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Rad – Kraftausdauer",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ka",
+       "sets": 4,
+       "reps": "5 min",
+       "rest": 300,
+       "load": "K3",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Schwimmen – GA2 & Freiwasser",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "400 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_int",
+       "sets": 8,
+       "reps": "100 m",
+       "rest": 15,
+       "load": "GA2",
+       "note": ""
+      },
+      {
+       "id": "sw_pull",
+       "sets": 3,
+       "reps": "200 m",
+       "rest": 30,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "sw_freiw",
+       "sets": 4,
+       "reps": "50 m",
+       "rest": 20,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "sw_aus",
+       "sets": 1,
+       "reps": "200 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Koppel – Rad 60 + Lauf 15",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "45 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "koppel",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Laufen – Langer Lauf",
+     "exercises": [
+      {
+       "id": "lauf_long",
+       "sets": 1,
+       "reps": "50 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "hip_flex",
+       "sets": 1,
+       "reps": "30 s / Seite",
+       "rest": 0,
+       "load": "",
+       "note": "Cool-down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "W 03 · Winterwoche (Rolle, Halle, Gelände)",
+   "sport": "k",
+   "weeks": 8,
+   "deload": 4,
+   "notes": "Für die Wintermonate: Rad auf der Rolle, Laufen im Gelände, Schwimmen und Athletik im Wechsel. Schwerpunkt Technik und Grundlage. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "Schwimmen – Technik",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "300 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_tech",
+       "sets": 8,
+       "reps": "50 m",
+       "rest": 20,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "sw_ga1",
+       "sets": 6,
+       "reps": "100 m",
+       "rest": 20,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "sw_beine",
+       "sets": 4,
+       "reps": "50 m",
+       "rest": 20,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "sw_aus",
+       "sets": 1,
+       "reps": "200 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Rolle – runder Tritt",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_einbein",
+       "sets": 4,
+       "reps": "1 min / Bein",
+       "rest": 60,
+       "load": "leicht",
+       "note": ""
+      },
+      {
+       "id": "rad_kadenz",
+       "sets": 4,
+       "reps": "3 min",
+       "rest": 60,
+       "load": "100–115 U/min",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Athletik – Beine & Rumpf",
+     "exercises": [
+      {
+       "id": "hampel",
+       "sets": 1,
+       "reps": "45 s",
+       "rest": 15,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "goblet",
+       "sets": 3,
+       "reps": "10",
+       "rest": 90,
+       "load": "RPE 7",
+       "note": ""
+      },
+      {
+       "id": "split_squat",
+       "sets": 3,
+       "reps": "8 / Bein",
+       "rest": 90,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "calf",
+       "sets": 3,
+       "reps": "15 / Bein",
+       "rest": 45,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "dead_bug",
+       "sets": 3,
+       "reps": "8 / Seite",
+       "rest": 30,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "side_plank",
+       "sets": 3,
+       "reps": "30 s / Seite",
+       "rest": 30,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "superman",
+       "sets": 3,
+       "reps": "20 s",
+       "rest": 30,
+       "load": "",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Laufen – Gelände",
+     "exercises": [
+      {
+       "id": "dauerlauf",
+       "sets": 1,
+       "reps": "35 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "Waldweg, Hügel locker"
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 4,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Schwimmen – Ausdauer",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "400 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_ga1",
+       "sets": 3,
+       "reps": "400 m",
+       "rest": 30,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "sw_pull",
+       "sets": 4,
+       "reps": "100 m",
+       "rest": 20,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "sw_aus",
+       "sets": 1,
+       "reps": "200 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "W 04 · Wettkampfwoche (Tapering)",
+   "sport": "k",
+   "weeks": 1,
+   "deload": 0,
+   "notes": "Die Woche vor dem Wettkampf: Umfang etwa halbieren, kurze Tempoabschnitte erhalten, viel schlafen. Am Vortag nur kurz aktivieren und Material vorbereiten. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "Schwimmen – kurz mit Tempo",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "300 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_int",
+       "sets": 6,
+       "reps": "50 m",
+       "rest": 30,
+       "load": "Wettkampftempo",
+       "note": ""
+      },
+      {
+       "id": "sw_freiw",
+       "sets": 4,
+       "reps": "50 m",
+       "rest": 20,
+       "load": "",
+       "note": "Wasserstart, Sighting"
+      },
+      {
+       "id": "sw_aus",
+       "sets": 1,
+       "reps": "200 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Rad – Aktivierung",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_sprint",
+       "sets": 3,
+       "reps": "15 s",
+       "rest": 120,
+       "load": "zügig",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Laufen – locker mit Steigerungen",
+     "exercises": [
+      {
+       "id": "dauerlauf",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 4,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Vortag – Aktivierung & Material",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": "Rad prüfen: Reifen, Bremsen, Schaltung"
+      },
+      {
+       "id": "wechsel",
+       "sets": 2,
+       "reps": "1",
+       "rest": 60,
+       "load": "locker",
+       "note": "Wechselablauf durchgehen"
+      },
+      {
+       "id": "koppel",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "W 05 · Trainingslager (5 Tage)",
+   "sport": "k",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Ferien- oder Trainingslagerblock mit 1–2 Einheiten pro Tag. Tag 4 ist bewusst leichter. Nicht direkt danach einen Wettkampf planen. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "Tag 1 – Schwimmen + Rad",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "400 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_tech",
+       "sets": 8,
+       "reps": "50 m",
+       "rest": 20,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "sw_ga1",
+       "sets": 4,
+       "reps": "200 m",
+       "rest": 20,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "60 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "nachmittags"
+      }
+     ]
+    },
+    {
+     "name": "Tag 2 – Rad lang + Koppel",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "75 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "koppel",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Tag 3 – Schwimmen + Lauf",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "400 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_int",
+       "sets": 8,
+       "reps": "100 m",
+       "rest": 15,
+       "load": "GA2",
+       "note": ""
+      },
+      {
+       "id": "sw_freiw",
+       "sets": 6,
+       "reps": "50 m",
+       "rest": 20,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 6,
+       "reps": "400 m",
+       "rest": 90,
+       "load": "EB",
+       "note": "nachmittags"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Tag 4 – Regeneration",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "600 m",
+       "rest": 0,
+       "load": "ganz locker",
+       "note": "gemischte Lagen"
+      },
+      {
+       "id": "faszien",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "hip_flex",
+       "sets": 1,
+       "reps": "30 s / Seite",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "Tag 5 – Wettkampfsimulation",
+     "exercises": [
+      {
+       "id": "sw_ga1",
+       "sets": 1,
+       "reps": "400 m",
+       "rest": 0,
+       "load": "Wettkampftempo",
+       "note": ""
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": "T1"
+      },
+      {
+       "id": "rad_ga2",
+       "sets": 1,
+       "reps": "10 km",
+       "rest": 0,
+       "load": "Wettkampftempo",
+       "note": ""
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": "T2"
+      },
+      {
+       "id": "lauf_tdl",
+       "sets": 1,
+       "reps": "2500 m",
+       "rest": 0,
+       "load": "Wettkampftempo",
+       "note": ""
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

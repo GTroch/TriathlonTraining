@@ -1,0 +1,445 @@
+{
+ "format": "avg-plan",
+ "version": 1,
+ "plans": [
+  {
+   "name": "L-IN 01 · 8×200 m",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Kurze, schnelle Intervalle für Laufökonomie. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-IN 01",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 8,
+       "reps": "200 m",
+       "rest": 90,
+       "load": "EB, schneller als 5-km-Tempo",
+       "note": "Trabpause"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-IN 02 · 6×400 m",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Klassische 400er auf der Bahn. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-IN 02",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 2,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 6,
+       "reps": "400 m",
+       "rest": 90,
+       "load": "EB, etwas schneller als 5-km-Tempo",
+       "note": "Trabpause"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-IN 03 · 4×1000 m",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Längere Intervalle im 5-km-Tempo. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-IN 03",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 4,
+       "reps": "1000 m",
+       "rest": 150,
+       "load": "EB, 5-km-Tempo",
+       "note": "Trabpause"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-IN 04 · Pyramide 200–800 m",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Pyramide auf der Bahn, Trabpause halb so lang wie die Strecke dauert. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-IN 04",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 1,
+       "reps": "200 m",
+       "rest": 60,
+       "load": "EB",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 1,
+       "reps": "400 m",
+       "rest": 90,
+       "load": "EB",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 1,
+       "reps": "600 m",
+       "rest": 120,
+       "load": "EB",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 1,
+       "reps": "800 m",
+       "rest": 150,
+       "load": "EB",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 1,
+       "reps": "600 m",
+       "rest": 120,
+       "load": "EB",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 1,
+       "reps": "400 m",
+       "rest": 90,
+       "load": "EB",
+       "note": ""
+      },
+      {
+       "id": "lauf_int",
+       "sets": 1,
+       "reps": "200 m",
+       "rest": 0,
+       "load": "EB",
+       "note": "letzter schnell"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-TE 01 · Tempodauerlauf 15 min",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Zügig an der Schwelle („angenehm hart“). Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-TE 01",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 3,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_tdl",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "GA2",
+       "note": "gleichmäßig"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-TE 02 · Tempo 2×10 min",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Zwei Tempoblöcke mit kurzer Trabpause. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-TE 02",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_tdl",
+       "sets": 2,
+       "reps": "10 min",
+       "rest": 180,
+       "load": "GA2",
+       "note": "3 min Trabpause"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-BE 01 · Berganläufe 8×30 s",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Kraft und Technik am Hang. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-BE 01",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_berg",
+       "sets": 8,
+       "reps": "30 s",
+       "rest": 90,
+       "load": "kräftig",
+       "note": "zurück gehen oder traben"
+      },
+      {
+       "id": "dauerlauf",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "L-TT 01 · 3000-m-Test",
+   "sport": "l",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Leistungstest alle 6–8 Wochen. Ergebnis im Leistungs-Check unter „3000 m Lauf“ eintragen. Laufumfang pro Woche höchstens um etwa 10 % steigern. Bei Schmerzen an Schienbein, Achillessehne oder Knie pausieren. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "L-TT 01",
+     "exercises": [
+      {
+       "id": "lauf_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "lauf_abc",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "lauf_steiger",
+       "sets": 3,
+       "reps": "80 m",
+       "rest": 60,
+       "load": "",
+       "note": ""
+      },
+      {
+       "name": "3000-m-Lauf (Test)",
+       "category": "lauf",
+       "description": "7,5 Runden auf der 400-m-Bahn, gleichmäßig einteilen. Zeit im Leistungs-Check eintragen.",
+       "cues": [
+        "Erste Runde nicht zu schnell",
+        "Gleichmäßige Rundenzeiten"
+       ],
+       "sets": 1,
+       "reps": "3000 m",
+       "rest": 0,
+       "load": "Test",
+       "note": "Zeit notieren",
+       "equipment": "Bahn"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

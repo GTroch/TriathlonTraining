@@ -1,0 +1,414 @@
+{
+ "format": "avg-plan",
+ "version": 1,
+ "plans": [
+  {
+   "name": "K 01 · Rad 30 + Lauf 10 (Einstieg)",
+   "sport": "k",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Erstes Koppeltraining: Laufen mit „schweren Beinen“ kennenlernen. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "K 01",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": "T2 ohne Hektik"
+      },
+      {
+       "id": "koppel",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "kurze, schnelle Schritte"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "K 02 · Rad 45 + Lauf 15",
+   "sport": "k",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Standard-Koppeltraining. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "K 02",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "30 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": "Wechsel T2 wie im Wettkampf"
+      },
+      {
+       "id": "koppel",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "K 03 · Rad 60 + Lauf 20",
+   "sport": "k",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Längeres Koppeltraining für Fortgeschrittene. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "K 03",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "35 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_ga2",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "GA2",
+       "note": "letzte 10 min zügig"
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "koppel",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1–GA2",
+       "note": "erste 5 min zügig, dann ruhig"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "K 04 · Koppelserie 3×(10 Rad + 5 Lauf)",
+   "sport": "k",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Mehrfacher Wechsel Rad–Lauf. Auf Schulhof oder Parkplatz mit Rolle gut machbar. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "K 04",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "koppel_serie",
+       "sets": 3,
+       "reps": "15 min",
+       "rest": 120,
+       "load": "GA2",
+       "note": "10 min Rad + 5 min Lauf"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "K 05 · Koppelserie 4×(6 Rad + 3 Lauf)",
+   "sport": "k",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Kürzere, zügigere Wechsel. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "K 05",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "koppel_serie",
+       "sets": 4,
+       "reps": "9 min",
+       "rest": 120,
+       "load": "GA2–EB",
+       "note": "6 min Rad zügig + 3 min Lauf zügig"
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "K 06 · Schwimmen + Rad (Swim-Bike)",
+   "sport": "k",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Koppel Schwimmen–Rad mit T1. Becken und Rad nah beieinander nötig, z. B. Freibad. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "K 06",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "300 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_ga1",
+       "sets": 3,
+       "reps": "200 m",
+       "rest": 20,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "sw_int",
+       "sets": 4,
+       "reps": "50 m",
+       "rest": 15,
+       "load": "Wettkampftempo",
+       "note": "letzte Serie direkt zum Wechsel"
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": "T1: Brille, Kappe ab, Helm zu, Rad schieben"
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "30 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "erste 5 min leichter Gang"
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "K 07 · Wettkampfsimulation Jugend",
+   "sport": "k",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Simulation einer Jugend-Distanz (z. B. 400 m / 10 km / 2,5 km) etwa 3–4 Wochen vor dem Wettkampf. Strecken an die eigene Altersklasse anpassen. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "K 07",
+     "exercises": [
+      {
+       "id": "sw_ein",
+       "sets": 1,
+       "reps": "200 m",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "sw_ga1",
+       "sets": 1,
+       "reps": "400 m",
+       "rest": 0,
+       "load": "Wettkampftempo",
+       "note": "Wasserstart"
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": "T1"
+      },
+      {
+       "id": "rad_ga2",
+       "sets": 1,
+       "reps": "10 km",
+       "rest": 0,
+       "load": "Wettkampftempo",
+       "note": ""
+      },
+      {
+       "id": "wechsel",
+       "sets": 1,
+       "reps": "1",
+       "rest": 0,
+       "load": "",
+       "note": "T2"
+      },
+      {
+       "id": "lauf_tdl",
+       "sets": 1,
+       "reps": "2500 m",
+       "rest": 0,
+       "load": "Wettkampftempo",
+       "note": ""
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "K 08 · Wechseltraining T1/T2",
+   "sport": "k",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Wechsel bis zur Routine üben. Zeiten stoppen. Wechselplatz vorbereiten (Rad, Helm offen auf dem Lenker, Laufschuhe mit Schnellschnürung). Helm, Trinken und Verkehrsregeln. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "K 08",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_technik",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "",
+       "note": "Auf- und Absteigen mit Schwung"
+      },
+      {
+       "id": "wechsel",
+       "sets": 6,
+       "reps": "1",
+       "rest": 60,
+       "load": "zügig",
+       "note": "3× T1, 3× T2, Zeiten notieren"
+      },
+      {
+       "id": "koppel",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "lauf_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

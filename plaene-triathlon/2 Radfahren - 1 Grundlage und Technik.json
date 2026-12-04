@@ -1,0 +1,364 @@
+{
+ "format": "avg-plan",
+ "version": 1,
+ "plans": [
+  {
+   "name": "R-GA 01 · 45 min Grundlage",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Einstiegsfahrt im Plaudertempo, flache Strecke. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-GA 01",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "30 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "Trittfrequenz 85–95"
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-GA 02 · 60 min Grundlage flach",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Ruhige Grundlagenfahrt. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-GA 02",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "40 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "flach"
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-GA 03 · 75 min wellig mit Kadenz",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Grundlage mit kurzen Kadenzabschnitten. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-GA 03",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "45 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "wellig, am Anstieg leichter Gang"
+      },
+      {
+       "id": "rad_kadenz",
+       "sets": 3,
+       "reps": "2 min",
+       "rest": 120,
+       "load": "105–115 U/min",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-GA 04 · 90 min lange Ausfahrt",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Längste Fahrt der Woche. Essen und Trinken während der Fahrt üben (alle 15–20 min trinken, ab 60 min etwas essen). Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-GA 04",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "65 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "Verpflegung üben"
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-GA 05 · 2 h lange Ausfahrt",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Für Fortgeschrittene. Strecke vorher planen, Flickzeug, Handy und Geld mitnehmen. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-GA 05",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "90 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "gleichmäßig, Verpflegung üben"
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-GA 06 · Gruppenausfahrt",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Gemeinsame Ausfahrt mit Gruppenfahren. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-GA 06",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "name": "Fahren in der Gruppe",
+       "category": "rad",
+       "description": "In der Zweierreihe oder Einerreihe fahren, gleichmäßiges Tempo, Führungswechsel nach 1–2 min. Im Jugend-Triathlon ist Windschattenfahren meist erlaubt.",
+       "cues": [
+        "Abstand halten, nicht ins Hinterrad fahren",
+        "Handzeichen für Hindernisse",
+        "Gleichmäßig treten, nicht ruckartig"
+       ],
+       "sets": 1,
+       "reps": "20 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": "",
+       "equipment": "Rad, Gruppe"
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "30 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-T 01 · Fahrtechnik auf dem Parkplatz",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Technik- und Sicherheitstraining auf einem gesperrten Platz oder Schulhof mit Hütchen. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-T 01",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_technik",
+       "sets": 1,
+       "reps": "30 min",
+       "rest": 0,
+       "load": "",
+       "note": "Slalom, enge Kurve, Bremsen, Trinken, Schulterblick"
+      },
+      {
+       "name": "Auf- und Absteigen an der Linie",
+       "category": "koppel",
+       "description": "Rad schieben, an der Linie mit Schwung aufsteigen bzw. vor der Linie absteigen, wie in der Wechselzone.",
+       "cues": [
+        "Rad am Sattel führen",
+        "Erst nach der Linie aufsteigen"
+       ],
+       "sets": 8,
+       "reps": "1",
+       "rest": 30,
+       "load": "",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R-T 02 · Rolle: runder Tritt",
+   "sport": "r",
+   "weeks": 0,
+   "deload": 0,
+   "notes": "Techniktraining auf der Rolle für Herbst und Winter. Helm immer. Intervalle und Sprints nur auf der Rolle oder auf verkehrsarmen, übersichtlichen Strecken. Trinkflasche mitnehmen. Tempobereiche: GA1 = ruhig (Plaudertempo, RPE 3–4), GA2 = zügig (RPE 5–6), EB = hart (RPE 7–8), K3 = Kraftausdauer mit großem Gang.",
+   "days": [
+    {
+     "name": "R-T 02",
+     "exercises": [
+      {
+       "id": "rad_ein",
+       "sets": 1,
+       "reps": "10 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      },
+      {
+       "id": "rad_einbein",
+       "sets": 4,
+       "reps": "1 min / Bein",
+       "rest": 60,
+       "load": "leicht",
+       "note": ""
+      },
+      {
+       "id": "rad_kadenz",
+       "sets": 5,
+       "reps": "2 min",
+       "rest": 60,
+       "load": "100–115 U/min",
+       "note": "jede Wiederholung 5 U/min schneller"
+      },
+      {
+       "id": "rad_ga1",
+       "sets": 1,
+       "reps": "15 min",
+       "rest": 0,
+       "load": "GA1",
+       "note": ""
+      },
+      {
+       "id": "rad_aus",
+       "sets": 1,
+       "reps": "5 min",
+       "rest": 0,
+       "load": "locker",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
