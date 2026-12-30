@@ -14,11 +14,17 @@ index.html laden muss, nur um die Versionsnummer per Regex herauszusuchen.
 vendor/jsqr.js wird NICHT in index.html eingebettet, sondern unveraendert
 als eigenstaendige Datei neben index.html kopiert: die App laedt sie per
 loadJsQR() erst bei Bedarf (QR-Code scannen), siehe js/app.js.
+
+Erzeugt ausserdem die plaene-*/index.json-Dateien (siehe
+build_archive_index.py), damit das Planarchiv auch beim lokalen Testen
+mit python3 -m http.server funktioniert, nicht nur nach dem Deploy.
 """
 import json
 import os
 import re
 import shutil
+
+from build_archive_index import build_archive_index
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -57,6 +63,8 @@ def build():
     os.makedirs(vendor_out, exist_ok=True)
     shutil.copyfile(os.path.join(SRC, 'vendor', 'jsqr.js'), os.path.join(vendor_out, 'jsqr.js'))
     print('vendor/jsqr.js kopiert (wird nur bei Bedarf nachgeladen).')
+
+    build_archive_index(ROOT)
 
 
 if __name__ == '__main__':

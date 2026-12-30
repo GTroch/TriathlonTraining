@@ -6,3 +6,5 @@
 
 # Von GitHub Actions generiert, nie committet (siehe .github/workflows/static.yml).
 plaene-*/index.json
+
+__pycache__/
