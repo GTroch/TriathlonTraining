@@ -1286,7 +1286,11 @@ function parseGarminCsv(text) {
     const row = rows[i]; if (!row.some(c => c.trim())) continue;
     const date = parseGarminDate(row[iDate]), dur = parseGarminDuration(row[iDur]);
     if (!date || !dur) { items.push({ bad: true }); continue; }
-    items.push({ date, dur, rawType: iType >= 0 ? row[iType] : '', title: iTitle >= 0 ? row[iTitle].trim() : '', type: garminType(iType >= 0 ? row[iType] : '') });
+    const title = iTitle >= 0 ? row[iTitle].trim() : '';
+    // Fingerabdruck aus dem vollen Garmin-Zeitstempel (Sekunden-genau) + Titel: ein- und dieselbe
+    // Aktivität liefert bei jedem Export denselben Schlüssel, auch wenn sich die Datei überschneidet.
+    const gid = (row[iDate].trim() + '|' + title).toLowerCase();
+    items.push({ date, dur, rawType: iType >= 0 ? row[iType] : '', title, type: garminType(iType >= 0 ? row[iType] : ''), gid });
   }
   return items;
 }
@@ -1294,15 +1298,18 @@ function showGarminPreview(items) {
   const ok = items.filter(x => !x.bad);
   if (!ok.length) return openModal(`<h3>Keine lesbaren Zeilen gefunden</h3><p class="small muted">Ist die Datei ein CSV-Export aus der Garmin-Connect-Aktivitätenliste? Erwartet werden Spalten für Datum und Dauer.</p><button class="btn btn-block" id="gpX">Schließen</button>`, sh => { $('#gpX', sh).onclick = closeModal; });
   ok.sort((a, b) => b.date.localeCompare(a.date));
-  const dup = it => S.log.some(l => l.date === it.date && l.type === it.type && Math.abs(l.dur - it.dur) <= 2);
+  // Exakt: dieselbe Garmin-Aktivität (Zeitstempel+Titel) schon mal importiert. Ungefähr: eine Einheit mit
+  // gleichem Datum/Art/ähnlicher Dauer existiert bereits (z. B. von Hand eingetragen, ohne Garmin-Kennung).
+  const exactDup = it => S.log.some(l => l.gid && l.gid === it.gid);
+  const fuzzyDup = it => S.log.some(l => l.date === it.date && l.type === it.type && Math.abs(l.dur - it.dur) <= 2);
   openModal(`<h3>📥 ${ok.length} Aktivität${ok.length === 1 ? '' : 'en'} gefunden</h3>
     <p class="small muted">Wähle aus, was ins Tagebuch übernommen werden soll.${items.length > ok.length ? ` ${items.length - ok.length} Zeile${items.length - ok.length === 1 ? '' : 'n'} war${items.length - ok.length === 1 ? '' : 'en'} nicht lesbar und wird${items.length - ok.length === 1 ? '' : 'en'} übersprungen.` : ''}</p>
     <div class="row"><button class="btn btn-sm" id="gpAll">Alle</button><button class="btn btn-sm" id="gpNone">Keine</button></div>
     <div style="max-height:50vh;overflow-y:auto;margin-top:8px">${ok.map((it, i) => {
-      const d2 = dup(it);
-      return `<label class="item" style="cursor:pointer"><input type="checkbox" data-gi="${i}" style="width:auto" ${d2 ? '' : 'checked'}>
+      const ex = exactDup(it), fz = !ex && fuzzyDup(it);
+      return `<label class="item" style="cursor:pointer"><input type="checkbox" data-gi="${i}" style="width:auto" ${(ex || fz) ? '' : 'checked'}>
         <div class="grow"><div class="t">${TYPES[it.type]}${it.title ? ' · ' + esc(it.title) : ''}</div>
-        <div class="s">${fmtDate(it.date)} · ${it.dur} min${it.rawType ? ' · Garmin: ' + esc(it.rawType) : ''}${d2 ? ' · evtl. schon im Tagebuch' : ''}</div></div></label>`;
+        <div class="s">${fmtDate(it.date)} · ${it.dur} min${it.rawType ? ' · Garmin: ' + esc(it.rawType) : ''}${ex ? ' · ✓ bereits importiert' : fz ? ' · evtl. schon im Tagebuch' : ''}</div></div></label>`;
     }).join('')}</div>
     <button class="btn btn-primary btn-block" id="gpGo" style="margin-top:10px">Ausgewählte übernehmen</button>
     <button class="btn btn-block" id="gpX" style="margin-top:8px">Abbrechen</button>`, sh => {
@@ -1312,7 +1319,7 @@ function showGarminPreview(items) {
     $('#gpGo', sh).onclick = () => {
       const chosen = $$('[data-gi]', sh).filter(c => c.checked).map(c => ok[+c.dataset.gi]);
       if (!chosen.length) return toast('Nichts ausgewählt.');
-      chosen.forEach(it => S.log.push({ id: uid(), ts: Date.now(), date: it.date, type: it.type, dur: it.dur, rpe: 0, note: it.title ? 'Garmin: ' + it.title : 'Garmin-Import' }));
+      chosen.forEach(it => S.log.push({ id: uid(), ts: Date.now(), date: it.date, type: it.type, dur: it.dur, rpe: 0, gid: it.gid, note: it.title ? 'Garmin: ' + it.title : 'Garmin-Import' }));
       S.log.sort(byTimeDesc); save(); closeModal(); toast(chosen.length + (chosen.length === 1 ? ' Einheit' : ' Einheiten') + ' importiert ✓'); route();
     };
   });
