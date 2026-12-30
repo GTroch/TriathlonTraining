@@ -1,6 +1,7 @@
-# index.html wird aus src/ gebaut (siehe scripts/build.py und README.md).
+# index.html und version.json werden aus src/ gebaut (siehe scripts/build.py und README.md).
 # Lokal zum Testen erzeugen mit: python3 scripts/build.py
 /index.html
+/version.json
 
 # Von GitHub Actions generiert, nie committet (siehe .github/workflows/static.yml).
 plaene-*/index.json

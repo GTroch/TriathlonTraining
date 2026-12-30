@@ -7,7 +7,7 @@ bzw. des Nutzers.
 
 ## Projektstruktur
 
-```
+```text
 src/
   template.html        Grundgerüst der Seite mit <!--BUILD:INCLUDE ...--> Markierungen
   style.css             CSS
@@ -23,13 +23,14 @@ manifest.json, icons/    Web App Manifest + Icons (installierbare PWA)
 sw.js                    Service Worker (Offline-Cache)
 ```
 
-**index.html** ist eine generierte Datei und wird nicht im Repository geführt
-(siehe `.gitignore`). Bearbeitet wird ausschließlich in `src/`.
+**index.html** und **version.json** sind generierte Dateien und werden nicht
+im Repository geführt (siehe `.gitignore`). Bearbeitet wird ausschließlich in
+`src/`; die App-Version steht einzig in `src/js/app.js` (`APP_VERSION`).
 
 ## Lokal entwickeln und testen
 
-```
-python3 scripts/build.py   # erzeugt index.html aus src/
+```sh
+python3 scripts/build.py   # erzeugt index.html und version.json aus src/
 python3 -m http.server      # im Projektordner, dann http://localhost:8000/ öffnen
 ```
 

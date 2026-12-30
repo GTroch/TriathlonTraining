@@ -7,13 +7,18 @@ generiertes Artefakt und wird hier aus src/template.html zusammengesetzt,
 indem Zeilen der Form "<!--BUILD:INCLUDE <pfad>-->" durch den Inhalt von
 src/<pfad> ersetzt werden. Laeuft lokal (`python3 scripts/build.py`) und
 als Schritt im GitHub-Actions-Workflow vor dem Deploy.
+Erzeugt daneben auch version.json (gelesen von checkUpdate() in js/app.js),
+damit die App fuer die Update-Pruefung nicht die ganze, ca. 700 KB grosse
+index.html laden muss, nur um die Versionsnummer per Regex herauszusuchen.
 """
+import json
 import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
 INCLUDE_RE = re.compile(r'^<!--BUILD:INCLUDE (.+?)-->\s*$')
+VERSION_RE = re.compile(r"const APP_VERSION = '([0-9.]+)'")
 
 
 def build():
@@ -34,6 +39,14 @@ def build():
     with open(out_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(''.join(out))
     print(f'index.html erzeugt aus src/ ({sum(len(c) for c in out)} Zeichen).')
+
+    with open(os.path.join(SRC, 'js', 'app.js'), encoding='utf-8') as f:
+        m = VERSION_RE.search(f.read())
+    if not m:
+        raise SystemExit('FEHLER: APP_VERSION in src/js/app.js nicht gefunden.')
+    with open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump({'version': m.group(1)}, f)
+    print(f'version.json erzeugt (Version {m.group(1)}).')
 
 
 if __name__ == '__main__':

@@ -2172,11 +2172,11 @@ async function checkUpdate(silent) {
   if (!IS_WEB || window.AVG_PREVIEW) { if (!silent) toast('Updates gibt es nur in der installierten App bzw. auf der Webseite.'); return null; }
   if (!navigator.onLine) { if (!silent) toast('Keine Internetverbindung – Update-Prüfung nicht möglich.'); return null; }
   try {
-    const r = await fetch(pageUrl() + '?update=' + Date.now(), { cache: 'no-store' });
-    const html = await r.text(); const m = /const APP_VERSION = '([0-9.]+)'/.exec(html);
-    if (!r.ok || !m) throw new Error('keine Versionsangabe');
+    const r = await fetch(pageUrl().replace(/[^/]*$/, '') + 'version.json?t=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    if (!r.ok || !j || !j.version) throw new Error('keine Versionsangabe');
     try { localStorage.setItem('tri-lastcheck', today()); } catch (e) { /* egal */ }
-    updateInfo = verNum(m[1]) > verNum(APP_VERSION) ? { version: m[1] } : null;
+    updateInfo = verNum(j.version) > verNum(APP_VERSION) ? { version: j.version } : null;
     if (!silent) { if (updateInfo) showUpdate(); else toast('✓ Du hast die neueste Version (' + APP_VERSION + ').'); }
     return updateInfo;
   } catch (e) { if (!silent) toast('Update-Prüfung fehlgeschlagen. Bitte später erneut versuchen.'); return null; }
