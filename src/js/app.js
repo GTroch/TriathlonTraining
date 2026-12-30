@@ -1365,6 +1365,21 @@ function copyText(t, msg) {
 function fallbackCopy(t, msg) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast(msg); } catch (e) { toast('Kopieren nicht möglich'); } a.remove(); }
 
 /* ================= QR: Scannen / Import ================= */
+/* jsQR wird nicht mehr in index.html eingebettet (ca. 10.000 Zeilen, nur fuer
+   das QR-Scannen gebraucht), sondern erst bei Bedarf nachgeladen. */
+let jsQRPromise = null;
+function loadJsQR() {
+  if (window.jsQR) return Promise.resolve();
+  if (jsQRPromise) return jsQRPromise;
+  jsQRPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = pageUrl().replace(/[^/]*$/, '') + 'vendor/jsqr.js';
+    s.onload = resolve;
+    s.onerror = () => { jsQRPromise = null; reject(new Error('jsQR konnte nicht geladen werden')); };
+    document.head.appendChild(s);
+  });
+  return jsQRPromise;
+}
 let camStream = null, scanLoop = null, scanParts = null;
 function stopCamera() {
   if (scanLoop) { cancelAnimationFrame(scanLoop); clearTimeout(scanLoop); scanLoop = null; }
@@ -1373,6 +1388,7 @@ function stopCamera() {
 function viewScan() {
   setTitle('QR-Code scannen', true);
   scanParts = null;
+  loadJsQR().catch(() => { /* egal - erst beim tatsaechlichen Scannen noetig, dann erneut versucht */ });
   const v = V(`
     <p class="small muted">Halte die Kamera auf den QR-Code deines Trainers.</p>
     <div class="scan-wrap" id="sw"><video id="vid" playsinline muted></video><div class="scan-frame"></div></div>
@@ -1409,13 +1425,14 @@ function viewScan() {
         let txt = null;
         try {
           if (det) { const r = await det.detect(vid); if (r[0]) txt = r[0].rawValue; }
-          else {
+          else if (window.jsQR) {
             // mittleren Bildausschnitt in voller Auflösung auswerten (bessere Erkennung als das verkleinerte Gesamtbild)
             const vw = vid.videoWidth, vh = vid.videoHeight, side = Math.round(Math.min(vw, vh) * 0.8);
             const out = Math.min(side, 800); cv.width = cv.height = out;
             ctx.drawImage(vid, (vw - side) / 2, (vh - side) / 2, side, side, 0, 0, out, out);
             const img = ctx.getImageData(0, 0, out, out);
             const r = jsQR(img.data, out, out, { inversionAttempts: 'dontInvert' }); if (r) txt = r.data; }
+          // sonst: jsQR laedt noch (wird in viewScan() angestossen) - naechster Tick versucht es erneut
         } catch (e) { /* weiter */ }
         if (txt && onScanned(txt, status)) return;
       }
@@ -1427,12 +1444,14 @@ function viewScan() {
   start();
   $('#imgIn', v).onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
+    e.target.value = '';
+    try { await loadJsQR(); } catch (err) { status.textContent = 'Foto-Erkennung konnte nicht geladen werden (offline?). Bitte erneut versuchen.'; return; }
     const img = new Image(); img.onload = () => {
       const cv = document.createElement('canvas'); const s = Math.min(1600, Math.max(img.width, img.height)) / Math.max(img.width, img.height);
       cv.width = img.width * s; cv.height = img.height * s; const c = cv.getContext('2d'); c.drawImage(img, 0, 0, cv.width, cv.height);
       const r = jsQR(c.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height); URL.revokeObjectURL(img.src);
       if (!r) status.textContent = 'Im Foto wurde kein QR-Code gefunden.'; else onScanned(r.data, status);
-    }; img.src = URL.createObjectURL(f); e.target.value = '';
+    }; img.src = URL.createObjectURL(f);
   };
   $('#codeGo', v).onclick = () => { const t = $('#codeIn', v).value.trim(); if (t) onScanned(t, status); };
   v.addEventListener('scanprogress', () => { $('#scanReset', v).hidden = false; clearTimeout(helpT); });

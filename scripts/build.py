@@ -10,10 +10,15 @@ als Schritt im GitHub-Actions-Workflow vor dem Deploy.
 Erzeugt daneben auch version.json (gelesen von checkUpdate() in js/app.js),
 damit die App fuer die Update-Pruefung nicht die ganze, ca. 700 KB grosse
 index.html laden muss, nur um die Versionsnummer per Regex herauszusuchen.
+
+vendor/jsqr.js wird NICHT in index.html eingebettet, sondern unveraendert
+als eigenstaendige Datei neben index.html kopiert: die App laedt sie per
+loadJsQR() erst bei Bedarf (QR-Code scannen), siehe js/app.js.
 """
 import json
 import os
 import re
+import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -47,6 +52,11 @@ def build():
     with open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump({'version': m.group(1)}, f)
     print(f'version.json erzeugt (Version {m.group(1)}).')
+
+    vendor_out = os.path.join(ROOT, 'vendor')
+    os.makedirs(vendor_out, exist_ok=True)
+    shutil.copyfile(os.path.join(SRC, 'vendor', 'jsqr.js'), os.path.join(vendor_out, 'jsqr.js'))
+    print('vendor/jsqr.js kopiert (wird nur bei Bedarf nachgeladen).')
 
 
 if __name__ == '__main__':

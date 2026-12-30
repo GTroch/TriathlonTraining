@@ -15,6 +15,9 @@ src/
   js/data.js            Stammdaten: Sportarten, Kategorien, Übungsdatenbank, Planvorlagen
   js/app.js             App-Logik: State, Routing, alle Ansichten
   vendor/               unveränderte Drittanbieter-Bibliotheken (lz-string, qrcode, jsQR)
+                         lz-string und qrcode werden in index.html eingebettet; jsqr.js
+                         wird nur als eigene Datei kopiert und von der App erst beim
+                         QR-Scannen per loadJsQR() nachgeladen (spart ~256 KB beim Start)
 scripts/
   build.py              baut index.html aus src/
   validate_plans.py     prüft alle plaene-*/*.json-Dateien
@@ -23,14 +26,15 @@ manifest.json, icons/    Web App Manifest + Icons (installierbare PWA)
 sw.js                    Service Worker (Offline-Cache)
 ```
 
-**index.html** und **version.json** sind generierte Dateien und werden nicht
-im Repository geführt (siehe `.gitignore`). Bearbeitet wird ausschließlich in
-`src/`; die App-Version steht einzig in `src/js/app.js` (`APP_VERSION`).
+**index.html**, **version.json** und **vendor/jsqr.js** sind generierte
+Dateien und werden nicht im Repository geführt (siehe `.gitignore`).
+Bearbeitet wird ausschließlich in `src/`; die App-Version steht einzig in
+`src/js/app.js` (`APP_VERSION`).
 
 ## Lokal entwickeln und testen
 
 ```sh
-python3 scripts/build.py   # erzeugt index.html und version.json aus src/
+python3 scripts/build.py   # erzeugt index.html, version.json und vendor/jsqr.js aus src/
 python3 -m http.server      # im Projektordner, dann http://localhost:8000/ öffnen
 ```
 
