@@ -1000,7 +1000,7 @@ function logItem(l) {
   const wl = wellLine(l);
   const xl = extraLine(l);
   return `<div class="item" data-log="${l.id}"><span class="dot" style="background:${typeColor(l.type)}"></span><div class="grow"><div class="t">${esc(entryTitle(l))}${painBadge(l)}</div>
-    <div class="s">${fmtDate(l.date)} · ${l.dur} min · RPE ${l.rpe}${xl ? ' · ' + xl : ''}${l.type === 'app' && l.plan ? ' · ' + esc(l.plan) : ''}</div>${wl ? `<div class="s">${wl}</div>` : ''}</div><span class="badge">${l.dur * l.rpe}</span></div>`;
+    <div class="s">${fmtDate(l.date)} · ${l.dur} min${l.rpe ? ' · RPE ' + l.rpe : ''}${xl ? ' · ' + xl : ''}${l.type === 'app' && l.plan ? ' · ' + esc(l.plan) : ''}</div>${wl ? `<div class="s">${wl}</div>` : ''}</div><span class="badge">${l.rpe ? l.dur * l.rpe : '–'}</span></div>`;
 }
 /* ================= Paket 2: Trainingsarten, Sportart-Felder, Wettkämpfe, Kalender ================= */
 const TYPE_COLORS = { app: '#0077b6', swim: '#2563eb', rad: '#0d9488', lauf: '#db2777', koppel: '#9333ea', wettkampf: '#d97706', verein: '#475569', schule: '#16a34a', sonst: '#64748b', befinden: '#7c3aed' };
@@ -1153,6 +1153,7 @@ function viewLog() {
     ${eventHints().map(h => `<div class="card ${h.cls || ''} small" ${h.go ? `data-go="${h.go}" style="cursor:pointer"` : ''}>${h.html}</div>`).join('')}
     <button class="btn btn-dark btn-block" id="addLog">＋ Training eintragen (Schwimmen, Rad, Lauf …)</button>
     <div class="btns"><button class="btn" id="addBef">🌙 Befinden</button><a class="btn" href="#beschwerden">🩹 Beschwerden${activeComplaints().length ? ' (' + activeComplaints().length + ')' : ''}</a><a class="btn" href="#wettkaempfe">🏆 Wettkämpfe</a></div>
+    <button class="btn btn-block" id="addGarmin" style="margin-top:8px">📥 Aus Garmin Connect importieren (CSV)</button>
     <a class="btn btn-block" href="#bericht">📤 Wochenbericht an Trainer</a>
     ${distributionHtml()}
     <div class="chips" style="margin-top:12px"><button class="chip ${logView === 'list' ? 'on' : ''}" data-lv="list">Liste</button><button class="chip ${logView === 'cal' ? 'on' : ''}" data-lv="cal">Kalender</button><a class="chip" href="#arten" style="text-decoration:none">Trainingsarten …</a></div>
@@ -1161,6 +1162,7 @@ function viewLog() {
   `);
   $('#addLog', v).onclick = () => manualLog();
   $('#addBef', v).onclick = () => befindenLog();
+  $('#addGarmin', v).onclick = () => importGarmin();
   $$('[data-go]', v).forEach(el => el.onclick = () => go(el.dataset.go));
   $$('[data-lv]', v).forEach(b => b.onclick = () => { logView = b.dataset.lv; const y = window.scrollY; route(); window.scrollTo(0, y); });
   const shiftMonth = k => { const [y, m] = (calMonth || today().slice(0, 7)).split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + k, 1)); calMonth = d.toISOString().slice(0, 7); const yy = window.scrollY; route(); window.scrollTo(0, yy); };
@@ -1207,7 +1209,7 @@ function showLog(id) {
   const wb = [l.sl ? 'Schlaf: ' + l.sl + '/4 (' + SLEEP_L[l.sl] + ')' : '', l.ei ? 'Energie im Training: ' + l.ei + '/4 (' + EN_IN_L[l.ei] + ')' : '', l.eo ? 'Energie danach: ' + l.eo + '/4 (' + EN_OUT_L[l.eo] + ')' : '', l.ed ? 'Energie: ' + l.ed + '/4 (' + EN_DAY_L[l.ed] + ')' : '', l.mk === true ? 'Muskelkater: ja' : l.mk === false ? 'Muskelkater: nein' : ''].filter(Boolean);
   const xl = extraLine(l);
   openModal(`<h3>${esc(entryTitle(l))}</h3>
-    <p class="small muted">${fmtDate(l.date)}${l.type === 'befinden' ? '' : ` · ${l.dur} min · RPE ${l.rpe} (${esc(RPE_LABELS[l.rpe])}) · Belastung ${l.dur * l.rpe}`}</p>
+    <p class="small muted">${fmtDate(l.date)}${l.type === 'befinden' ? '' : l.rpe ? ` · ${l.dur} min · RPE ${l.rpe} (${esc(RPE_LABELS[l.rpe])}) · Belastung ${l.dur * l.rpe}` : ` · ${l.dur} min · RPE nicht angegeben`}</p>
     ${l.plan ? `<p class="small">Plan: ${esc(l.plan)}</p>` : ''}
     ${xl ? `<p class="small">${xl}</p>` : ''}
     ${wb.length ? `<p class="small">${wb.map(esc).join('<br>')}</p>` : ''}
@@ -1220,6 +1222,112 @@ function showLog(id) {
     $('#lc', sh).onclick = closeModal;
     if ($('#lr', sh)) $('#lr', sh).onclick = () => manualLog({ type: customType(l.type) || TYPES[l.type] ? l.type : 'sonst', dur: l.dur, rpe: l.rpe, km: l.km, kd: l.kd, spielmin: l.spielmin, matches: l.matches });
     $('#ld', sh).onclick = async () => { closeModal(); if (await confirmBox('Eintrag löschen?', 'Löschen', true)) { S.log = S.log.filter(x => x.id !== id); save(); route(); } };
+  });
+}
+
+/* ================= Garmin-Connect-Import (CSV) =================
+   Live-Kontoanbindung ist mit dieser rein clientseitigen App nicht möglich - Garmins
+   API liefert Daten per Webhook an einen eigenen Server, den es hier nicht gibt.
+   Stattdessen: manueller Import der CSV-Exportliste aus Garmin Connect
+   (Aktivitäten → auswählen → "Exportieren CSV"). Übernommen werden nur Datum, Art
+   und Dauer (robust gegen Spaltenreihenfolge/-benennung); Strecken/GPS/Puls werden
+   bewusst nicht interpretiert, um keine falschen Einheiten zu erzeugen. RPE bleibt
+   0 (unbewertet) - zählt im Fortschritt beim Umfang mit, aber nicht beim Ø-RPE. */
+function parseCsvLine(line) {
+  const out = []; let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (inQ) { if (c === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else inQ = false; } else cur += c; }
+    else if (c === '"') inQ = true;
+    else if (c === ',') { out.push(cur); cur = ''; }
+    else cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+function parseCSV(text) { return text.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim()).map(parseCsvLine); }
+function csvCol(headers, candidates) {
+  const low = headers.map(h => h.trim().toLowerCase());
+  for (const c of candidates) { const i = low.indexOf(c); if (i >= 0) return i; }
+  for (const c of candidates) { const i = low.findIndex(h => h.includes(c)); if (i >= 0) return i; }
+  return -1;
+}
+function parseGarminDuration(str) {
+  if (!str) return null;
+  const s = str.trim();
+  let m = /^(\d+):(\d{2}):(\d{2})$/.exec(s); if (m) return Math.round((+m[1] * 3600 + +m[2] * 60 + +m[3]) / 60);
+  m = /^(\d+):(\d{2})$/.exec(s); if (m) return Math.round((+m[1] * 60 + +m[2]) / 60);
+  const n = num(s); return n != null && n > 0 ? Math.round(n) : null;
+}
+function parseGarminDate(str) {
+  if (!str) return null;
+  const m = /^(\d{4}-\d{2}-\d{2})/.exec(str.trim()); if (m) return m[1];
+  const d = new Date(str); return isNaN(d) ? null : d.toISOString().slice(0, 10);
+}
+function garminType(raw) {
+  const s = (raw || '').toLowerCase();
+  const custom = S.types.find(t => t.name && s.includes(t.name.toLowerCase()));
+  if (custom) return custom.id;
+  if (s.includes('swim')) return 'swim';
+  if (s.includes('cycl') || s.includes('bik')) return 'rad';
+  if (s.includes('run')) return 'lauf';
+  return 'sonst';
+}
+function parseGarminCsv(text) {
+  const rows = parseCSV(text); if (rows.length < 2) throw new Error('keine Zeilen gefunden');
+  const headers = rows[0];
+  const iDate = csvCol(headers, ['date', 'activity date', 'datum']);
+  const iDur = csvCol(headers, ['time', 'moving time', 'duration', 'dauer']);
+  const iType = csvCol(headers, ['activity type', 'type', 'art']);
+  const iTitle = csvCol(headers, ['title', 'activity name', 'name']);
+  if (iDate < 0 || iDur < 0) throw new Error('Spalten „Date“/„Time“ nicht gefunden');
+  const items = [];
+  for (let i = 1; i < rows.length; i++) {
+    const row = rows[i]; if (!row.some(c => c.trim())) continue;
+    const date = parseGarminDate(row[iDate]), dur = parseGarminDuration(row[iDur]);
+    if (!date || !dur) { items.push({ bad: true }); continue; }
+    items.push({ date, dur, rawType: iType >= 0 ? row[iType] : '', title: iTitle >= 0 ? row[iTitle].trim() : '', type: garminType(iType >= 0 ? row[iType] : '') });
+  }
+  return items;
+}
+function showGarminPreview(items) {
+  const ok = items.filter(x => !x.bad);
+  if (!ok.length) return openModal(`<h3>Keine lesbaren Zeilen gefunden</h3><p class="small muted">Ist die Datei ein CSV-Export aus der Garmin-Connect-Aktivitätenliste? Erwartet werden Spalten für Datum und Dauer.</p><button class="btn btn-block" id="gpX">Schließen</button>`, sh => { $('#gpX', sh).onclick = closeModal; });
+  ok.sort((a, b) => b.date.localeCompare(a.date));
+  const dup = it => S.log.some(l => l.date === it.date && l.type === it.type && Math.abs(l.dur - it.dur) <= 2);
+  openModal(`<h3>📥 ${ok.length} Aktivität${ok.length === 1 ? '' : 'en'} gefunden</h3>
+    <p class="small muted">Wähle aus, was ins Tagebuch übernommen werden soll.${items.length > ok.length ? ` ${items.length - ok.length} Zeile${items.length - ok.length === 1 ? '' : 'n'} war${items.length - ok.length === 1 ? '' : 'en'} nicht lesbar und wird${items.length - ok.length === 1 ? '' : 'en'} übersprungen.` : ''}</p>
+    <div class="row"><button class="btn btn-sm" id="gpAll">Alle</button><button class="btn btn-sm" id="gpNone">Keine</button></div>
+    <div style="max-height:50vh;overflow-y:auto;margin-top:8px">${ok.map((it, i) => {
+      const d2 = dup(it);
+      return `<label class="item" style="cursor:pointer"><input type="checkbox" data-gi="${i}" style="width:auto" ${d2 ? '' : 'checked'}>
+        <div class="grow"><div class="t">${TYPES[it.type]}${it.title ? ' · ' + esc(it.title) : ''}</div>
+        <div class="s">${fmtDate(it.date)} · ${it.dur} min${it.rawType ? ' · Garmin: ' + esc(it.rawType) : ''}${d2 ? ' · evtl. schon im Tagebuch' : ''}</div></div></label>`;
+    }).join('')}</div>
+    <button class="btn btn-primary btn-block" id="gpGo" style="margin-top:10px">Ausgewählte übernehmen</button>
+    <button class="btn btn-block" id="gpX" style="margin-top:8px">Abbrechen</button>`, sh => {
+    $('#gpX', sh).onclick = closeModal;
+    $('#gpAll', sh).onclick = () => $$('[data-gi]', sh).forEach(c => c.checked = true);
+    $('#gpNone', sh).onclick = () => $$('[data-gi]', sh).forEach(c => c.checked = false);
+    $('#gpGo', sh).onclick = () => {
+      const chosen = $$('[data-gi]', sh).filter(c => c.checked).map(c => ok[+c.dataset.gi]);
+      if (!chosen.length) return toast('Nichts ausgewählt.');
+      chosen.forEach(it => S.log.push({ id: uid(), ts: Date.now(), date: it.date, type: it.type, dur: it.dur, rpe: 0, note: it.title ? 'Garmin: ' + it.title : 'Garmin-Import' }));
+      S.log.sort(byTimeDesc); save(); closeModal(); toast(chosen.length + (chosen.length === 1 ? ' Einheit' : ' Einheiten') + ' importiert ✓'); route();
+    };
+  });
+}
+function importGarmin() {
+  openModal(`<h3>📥 Aus Garmin Connect importieren</h3>
+    <p class="small muted">Auf connect.garmin.com: <b>Aktivitäten</b> öffnen, gewünschte Aktivitäten auswählen, <b>„Exportieren CSV“</b>. Übernommen werden Datum, Art und Dauer – keine Strecken, kein GPS, keine Pulsdaten. Eine Live-Verbindung zu deinem Garmin-Konto gibt es nicht, da diese App ohne eigenen Server läuft.</p>
+    <label class="btn btn-dark btn-block" for="gcFile">CSV-Datei auswählen</label><input type="file" id="gcFile" accept=".csv,text/csv" hidden>
+    <button class="btn btn-block" id="gcX" style="margin-top:8px">Abbrechen</button>`, sh => {
+    $('#gcX', sh).onclick = closeModal;
+    $('#gcFile', sh).onchange = e => {
+      const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+      rd.onload = () => { try { showGarminPreview(parseGarminCsv(rd.result)); } catch (err) { toast('Datei nicht lesbar (' + err.message + ').'); } };
+      rd.readAsText(f);
+    };
   });
 }
 
