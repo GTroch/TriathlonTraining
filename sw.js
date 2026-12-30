@@ -1,6 +1,6 @@
 /* TriTeam – Service Worker: macht die App offline nutzbar.
    Liegt neben index.html. Bei einem Update der App die Versionsnummer erhöhen. */
-const CACHE = 'triteam-v1';
+const CACHE = 'triteam-v2';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html']).catch(() => c.add('./'))).then(() => self.skipWaiting()));
 });

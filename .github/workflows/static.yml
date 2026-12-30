@@ -31,6 +31,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # index.html ist generiert und nicht im Repo (siehe .gitignore); die eigentlichen
+      # Quelldateien liegen in src/. Muss vor allen Schritten laufen, die index.html lesen.
+      - name: index.html aus src/ bauen
+        run: python3 scripts/build.py
+      # Bricht den Workflow ab, bevor fehlerhafte Plan-Dateien (kaputtes JSON, fehlende
+      # Felder, unbekannte Uebungs-IDs) auf GitHub Pages veroeffentlicht werden.
+      - name: Pläne validieren
+        run: python3 scripts/validate_plans.py
       # AVG-Leistungsteam: Inhaltsverzeichnis (index.json) fuer jeden Ordner "plaene-<code>" erzeugen.
       # Der Ordnername wird dabei vereinheitlicht (klein, ohne Umlaute und Sonderzeichen), passend zur App.
       - name: Planarchive vorbereiten
