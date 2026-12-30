@@ -2093,19 +2093,40 @@ function ghRepo() {
   const r = location.pathname.split('/').filter(Boolean)[0];
   return { o: m[1], r: r && !/\.html?$/i.test(r) ? r : m[1] + '.github.io' };
 }
+/* Die GitHub-API ist unauthentifiziert auf 60 Anfragen/Stunde je IP begrenzt - bei
+   mehreren Schülerinnen und Schülern im selben WLAN kann das schnell ausgeschöpft sein.
+   Normalerweise liefert index.json (vom Workflow erzeugt) die Liste direkt; die API ist
+   nur ein Rettungsanker, z. B. bei einem kurzzeitigen Hoster-Problem. Ein Treffer wird
+   deshalb lokal zwischengespeichert, damit ein wiederholter Ausfall nicht jedes Mal
+   erneut die API bemüht. */
+const ARCH_CACHE_TTL = 6 * 3600e3;
+function archCacheGet(code) {
+  try {
+    const c = JSON.parse(localStorage.getItem('tri-archcache-' + code));
+    return (c && Date.now() - c.ts < ARCH_CACHE_TTL) ? { dir: c.dir, files: c.files } : null;
+  } catch (e) { return null; }
+}
+function archCacheSet(code, L) {
+  try { localStorage.setItem('tri-archcache-' + code, JSON.stringify({ ts: Date.now(), dir: L.dir, files: L.files })); } catch (e) { /* egal, z. B. Speicher voll */ }
+}
 async function archList(code) {   // -> { dir, files:[relativer Pfad] } oder null
   const dir = 'plaene-' + code;
   try {
     const r = await fetch(archBase() + dir + '/index.json?t=' + Date.now(), { cache: 'no-cache' });
-    if (r.ok) { const j = await r.json(); if (Array.isArray(j.files)) return { dir, files: j.files.filter(f => typeof f === 'string' && /\.json$/i.test(f)) }; }
+    if (r.ok) { const j = await r.json(); if (Array.isArray(j.files)) {
+      const L = { dir, files: j.files.filter(f => typeof f === 'string' && /\.json$/i.test(f)) };
+      archCacheSet(code, L); return L;
+    } }
   } catch (e) { }
+  const cached = archCacheGet(code); if (cached) return cached;
   const g = ghRepo(); if (!g || !navigator.onLine) return null;
   try {
     const r = await fetch(`https://api.github.com/repos/${g.o}/${g.r}/git/trees/HEAD?recursive=1`); if (!r.ok) return null;
     const j = await r.json(); let real = null;
     const files = (j.tree || []).filter(t => t.type === 'blob' && t.path.toLowerCase().startsWith(dir + '/') && /\.json$/i.test(t.path) && !/^[^/]+\/index\.json$/i.test(t.path))
       .map(t => { real = t.path.split('/')[0]; return t.path.slice(dir.length + 1); });
-    return files.length ? { dir: real, files } : null;
+    if (!files.length) return null;
+    const L = { dir: real, files }; archCacheSet(code, L); return L;
   } catch (e) { return null; }
 }
 async function archLoad(code, force) {
