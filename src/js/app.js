@@ -1245,7 +1245,7 @@ function parseCsvLine(line) {
   out.push(cur);
   return out;
 }
-function parseCSV(text) { return text.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim()).map(parseCsvLine); }
+function parseCSV(text) { return text.replace(/^﻿/, '').replace(/\r\n/g, '\n').split('\n').filter(l => l.trim()).map(parseCsvLine); }
 function csvCol(headers, candidates) {
   const low = headers.map(h => h.trim().toLowerCase());
   for (const c of candidates) { const i = low.indexOf(c); if (i >= 0) return i; }
@@ -1268,19 +1268,19 @@ function garminType(raw) {
   const s = (raw || '').toLowerCase();
   const custom = S.types.find(t => t.name && s.includes(t.name.toLowerCase()));
   if (custom) return custom.id;
-  if (s.includes('swim')) return 'swim';
-  if (s.includes('cycl') || s.includes('bik')) return 'rad';
-  if (s.includes('run')) return 'lauf';
+  if (s.includes('swim') || s.includes('schwimm')) return 'swim';
+  if (s.includes('cycl') || s.includes('bik') || s.includes('rad')) return 'rad';
+  if (s.includes('run') || s.includes('lauf')) return 'lauf';
   return 'sonst';
 }
 function parseGarminCsv(text) {
   const rows = parseCSV(text); if (rows.length < 2) throw new Error('keine Zeilen gefunden');
   const headers = rows[0];
   const iDate = csvCol(headers, ['date', 'activity date', 'datum']);
-  const iDur = csvCol(headers, ['time', 'moving time', 'duration', 'dauer']);
-  const iType = csvCol(headers, ['activity type', 'type', 'art']);
-  const iTitle = csvCol(headers, ['title', 'activity name', 'name']);
-  if (iDate < 0 || iDur < 0) throw new Error('Spalten „Date“/„Time“ nicht gefunden');
+  const iDur = csvCol(headers, ['time', 'moving time', 'duration', 'dauer', 'zeit']);
+  const iType = csvCol(headers, ['activity type', 'aktivitätstyp', 'type', 'art', 'typ']);
+  const iTitle = csvCol(headers, ['title', 'activity name', 'name', 'titel']);
+  if (iDate < 0 || iDur < 0) throw new Error('Spalten „Datum“/„Zeit“ nicht gefunden');
   const items = [];
   for (let i = 1; i < rows.length; i++) {
     const row = rows[i]; if (!row.some(c => c.trim())) continue;
