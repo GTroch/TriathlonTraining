@@ -13305,15 +13305,75 @@ function blank() {
   return { v: 1, profile: { name: '', sport: '', level: 'einsteiger', onboarded: false },
     plans: [], customEx: [], log: [], tests: [], complaints: [], types: [], events: [], kader: [], goals: [], dream: '', settings: { awake: 'always', dim: 2 }, lastBackup: null, lastBackupLogCount: 0, activePlan: null, wip: null, tip: 0 };
 }
+
+/* ---- IndexedDB-Spiegel: stiller Zweitspeicher neben localStorage ----
+   localStorage bleibt die primäre, synchrone Quelle (alles im Code liest/schreibt
+   weiterhin S direkt + save()). IndexedDB bekommt bei jedem save() zusätzlich eine
+   Kopie, hat ein deutlich höheres Speicherlimit und wird in manchen Browsern
+   (v. a. mobil, iOS) seltener automatisch geleert als localStorage. Nur falls
+   localStorage beim Start leer/beschädigt ist, dient IndexedDB als Rettungsanker. */
+const IDB_NAME = 'tri-team', IDB_STORE = 'state';
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('IndexedDB nicht verfügbar'));
+    const r = indexedDB.open(IDB_NAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(IDB_STORE);
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+}
+async function idbSave(state) {
+  try {
+    const db = await idbOpen();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(state, KEY);
+      tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch (e) { /* kein hartes Problem – localStorage bleibt die primäre Quelle */ }
+}
+async function idbLoad() {
+  try {
+    const db = await idbOpen();
+    const val = await new Promise((resolve, reject) => {
+      const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(KEY);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    return val || null;
+  } catch (e) { return null; }
+}
+
 let S = (() => {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return Object.assign(blank(), s); } catch (e) { /* leer */ }
-  return blank();
+  return null;   // localStorage leer oder beschädigt -> unten per IndexedDB-Rettungsanker prüfen
 })();
+const needsIdbRecovery = S === null;
+if (S === null) S = blank();
+
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
   catch (e) { toast('⚠️ Speichern fehlgeschlagen – Speicher voll?'); }
+  idbSave(S);
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+/* Einmalig beim Start: wenn localStorage leer/beschädigt war (z. B. nach Speicherbereinigung
+   des Browsers) und die Oberfläche noch unberührt ist, aus der IndexedDB-Sicherung wiederherstellen. */
+if (needsIdbRecovery) {
+  idbLoad().then(backup => {
+    if (!backup || backup.v !== 1) return;
+    const stillBlank = !S.profile.onboarded && !S.log.length && !S.plans.length;
+    const hasData = (backup.log && backup.log.length) || (backup.plans && backup.plans.length) || (backup.profile && backup.profile.onboarded);
+    if (!stillBlank || !hasData) return;
+    S = Object.assign(blank(), backup);
+    save();
+    toast('✓ Deine Daten wurden aus einer Sicherung wiederhergestellt');
+    route();
+  });
+}
 
 /* ================= Übungen ================= */
 const EXMAP = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
@@ -14727,7 +14787,7 @@ function viewMore() {
         S = Object.assign(blank(), o); save(); toast('Sicherung geladen'); go('#home'); } catch (err) { toast('Datei ist keine gültige Sicherung.'); } };
     r.readAsText(f); e.target.value = '';
   };
-  $('#wipe', v).onclick = async () => { if (!await confirmBox('Wirklich ALLE Daten (Pläne, Tagebuch, Tests) löschen?', 'Alles löschen', true)) return; localStorage.removeItem(KEY); S = blank(); go('#onboard'); };
+  $('#wipe', v).onclick = async () => { if (!await confirmBox('Wirklich ALLE Daten (Pläne, Tagebuch, Tests) löschen?', 'Alles löschen', true)) return; localStorage.removeItem(KEY); idbSave(blank()); S = blank(); go('#onboard'); };
 }
 function viewProfile() {
   setTitle('Profil', true); const p = S.profile;
