@@ -89,7 +89,7 @@ const CHEV = '<svg class="chev" viewBox="0 0 24 24" width="20" height="20"><path
 const KEY = 'tri-team-v1';   // eigener Speicher, auch wenn die AVG-App auf derselben Domain liegt
 function blank() {
   return { v: 1, profile: { name: '', sport: '', level: 'einsteiger', onboarded: false },
-    plans: [], customEx: [], log: [], tests: [], complaints: [], types: [], events: [], kader: [], goals: [], dream: '', settings: { awake: 'always', dim: 2 }, lastBackup: null, lastBackupLogCount: 0, activePlan: null, wip: null, tip: 0 };
+    plans: [], customEx: [], log: [], tests: [], complaints: [], types: [], events: [], kader: [], goals: [], dream: '', settings: { awake: 'always', dim: 2, reminder: false }, lastBackup: null, lastBackupLogCount: 0, lastReminderDate: null, activePlan: null, wip: null, tip: 0 };
 }
 
 /* ---- IndexedDB-Spiegel: stiller Zweitspeicher neben localStorage ----
@@ -300,6 +300,28 @@ function isDeload(plan, wk) { return plan.dl > 0 && wk && wk % plan.dl === 0; }
 function nextDayIdx(plan) {
   const last = S.log.find(l => l.planId === plan.id);
   return last ? (last.dayIdx + 1) % plan.days.length : 0;
+}
+
+/* ================= Trainingserinnerung =================
+   Ohne eigenen Server kann keine Nachricht von selbst aufwachen - die Erinnerung
+   kann nur ausgeloest werden, waehrend die App laeuft (beim Oeffnen oder wenn der
+   Tab/die installierte App wieder sichtbar wird). Erscheint hoechstens einmal pro Tag. */
+function dueTrainingDay() {
+  const plan = S.activePlan && S.plans.find(x => x.id === S.activePlan.id); if (!plan) return null;
+  const wkN = planWeek(plan); if (plan.weeks && wkN > plan.weeks) return null;   // Plan abgeschlossen
+  if (S.log.some(l => l.date === today() && l.type !== 'befinden')) return null; // heute schon trainiert
+  return plan.days[nextDayIdx(plan)] || null;
+}
+function checkTrainingReminder() {
+  if (!(S.settings && S.settings.reminder)) return;
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  if (S.lastReminderDate === today()) return;
+  const day = dueTrainingDay(); if (!day) return;
+  S.lastReminderDate = today(); save();
+  try {
+    const n = new Notification('TriTeam – Training steht an', { body: day.n, icon: 'icons/icon-192.png', tag: 'tri-reminder' });
+    n.onclick = () => { window.focus(); location.hash = '#home'; n.close(); };
+  } catch (e) { /* z. B. iOS ohne Unterstuetzung fuer die Notification-API */ }
 }
 
 /* ================= Befinden & Beschwerden (Paket 1) ================= */
@@ -1646,6 +1668,9 @@ function viewMore() {
     ${S.profile.trainer ? `<a class="item" href="#kader"><div class="grow"><div class="t">👥 Kader (${S.kader.length})</div><div class="s">Übersicht mit Ampel je Athlet</div></div>${CHEV}</a>` : ''}
     <a class="item" href="#share-all"><div class="grow"><div class="t">▣ Alle Pläne per QR teilen</div><div class="s">${S.plans.length} Pläne in einem Code-Paket</div></div>${CHEV}</a>
     <p class="small muted">Einzelne Pläne teilst du in der Planansicht über „Per QR teilen“. Plan erstellen → teilen → Schüler scannen. Fertig.</p>
+    <h2>Erinnerungen</h2>
+    <label class="item" style="cursor:pointer"><div class="grow"><div class="t">🔔 Trainingserinnerung</div><div class="s">Erinnert dich, wenn für heute ein Training ansteht und du noch nichts eingetragen hast</div></div><input type="checkbox" id="remMode" style="width:auto" ${S.settings && S.settings.reminder ? 'checked' : ''}></label>
+    <p class="tiny">${!('Notification' in window) ? '⚠️ Dieser Browser unterstützt keine Benachrichtigungen.' : 'Ohne eigenen Server kann die Erinnerung nicht von selbst aufwachen – sie erscheint, sobald du die App an einem Trainingstag öffnest. Am zuverlässigsten, wenn die App installiert ist und im Hintergrund offen bleibt.'}</p>
     <h2>Bildschirm</h2>
     <div class="card small">
       <label class="f" for="setAwake" style="margin-top:0">Bildschirm anlassen</label>
@@ -1684,6 +1709,16 @@ function viewMore() {
       <button class="btn btn-dark btn-block" id="qc">Schließen</button>`, sh => { $('#qc', sh).onclick = closeModal; });
   };
   $('#exp', v).onclick = doBackup;
+  $('#remMode', v).onchange = async e => {
+    if (e.target.checked) {
+      if (!('Notification' in window)) { e.target.checked = false; return toast('Dieser Browser unterstützt keine Benachrichtigungen.'); }
+      let perm = Notification.permission;
+      if (perm === 'default') perm = await Notification.requestPermission();
+      if (perm !== 'granted') { e.target.checked = false; return toast('Bitte erlaube Benachrichtigungen in den Browser- bzw. Handy-Einstellungen.'); }
+      S.settings = Object.assign(S.settings || {}, { reminder: true }); save(); toast('Trainingserinnerung aktiviert ✓');
+      checkTrainingReminder();
+    } else { S.settings = Object.assign(S.settings || {}, { reminder: false }); save(); }
+  };
   $('#setAwake', v).onchange = e => { S.settings = Object.assign(kaSettings(), { awake: e.target.value }); save(); kaUpdate(); route(); };
   $('#setDim', v).onchange = e => { S.settings = Object.assign(kaSettings(), { dim: +e.target.value }); save(); kaUpdate(); toast('Gespeichert'); };
   $('#csvLog', v).onclick = () => S.log.length ? exportLog() : toast('Noch keine Tagebuch-Einträge.');
@@ -2354,6 +2389,8 @@ function autoCheck() {
   setTimeout(() => checkUpdate(true).then(u => { if (u && /^#?(home)?$/.test(location.hash.replace('#', ''))) route(); }), 3000);
 }
 autoCheck();
+checkTrainingReminder();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkTrainingReminder(); });
 
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
