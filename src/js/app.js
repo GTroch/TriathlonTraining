@@ -1024,6 +1024,20 @@ function garminLine(l) {
   if (l.te != null) p.push('Garmin-Trainingseffekt ' + String(l.te).replace('.', ','));
   return p.join(' · ');
 }
+/* Ø-Tempo je Disziplin aus Strecke + Dauer - für jede Einheit mit kd berechnet, nicht nur
+   Garmin-Importe. Rad in km/h (üblich beim Radfahren), Schwimmen/Laufen als Minuten pro
+   Strecken-Einheit (100 m bzw. km), wie auf jeder Stoppuhr/GPS-Uhr. */
+function paceFor(discKey, km, durMin) {
+  if (!km || !durMin) return '';
+  if (discKey === 'r') return 'Ø ' + (Math.round(km / (durMin / 60) * 10) / 10).toLocaleString('de-DE') + ' km/h';
+  const perUnit = discKey === 's' ? (durMin * 60) / (km * 10) : (durMin * 60) / km;   // Sek. je 100 m bzw. je km
+  const m = Math.floor(perUnit / 60), s = Math.round(perUnit % 60);
+  return 'Ø ' + m + ':' + String(s).padStart(2, '0') + ' min/' + (discKey === 's' ? '100 m' : 'km');
+}
+function paceLine(l) {
+  if (!l.kd || !l.dur) return '';
+  return Object.keys(l.kd).map(k => { const p = paceFor(k, l.kd[k], l.dur); return p ? DISC[k].icon + ' ' + p : ''; }).filter(Boolean).join(' · ');
+}
 function typeOptions(sel) {
   const base = Object.entries(TYPES).filter(([k]) => k !== 'app' && k !== 'befinden').map(([k, t]) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${t}</option>`).join('');
   const own = S.types.map(t => `<option value="${t.id}" ${sel === t.id ? 'selected' : ''}>• ${esc(t.name)}</option>`).join('');
@@ -1222,7 +1236,7 @@ function showLog(id) {
   openModal(`<h3>${esc(entryTitle(l))}</h3>
     <p class="small muted">${fmtDate(l.date)}${l.type === 'befinden' ? '' : l.rpe ? ` · ${l.dur} min · RPE ${l.rpe} (${esc(RPE_LABELS[l.rpe])}) · Belastung ${l.dur * l.rpe}` : ` · ${l.dur} min · RPE nicht angegeben`}</p>
     ${l.plan ? `<p class="small">Plan: ${esc(l.plan)}</p>` : ''}
-    ${xl ? `<p class="small">${xl}</p>` : ''}
+    ${xl ? `<p class="small">${xl}${paceLine(l) ? ' · ' + paceLine(l) : ''}</p>` : ''}
     ${garminLine(l) ? `<p class="small muted">${garminLine(l)}</p>` : ''}
     ${wb.length ? `<p class="small">${wb.map(esc).join('<br>')}</p>` : ''}
     ${cps.length ? `<p class="small">Beschwerden: ${cps.join(' · ')}</p>` : ''}
@@ -1555,6 +1569,70 @@ function wireChartTip(wrap, chart) {
   });
   $('#view').addEventListener('click', e => { if (!wrap.contains(e.target)) hide(); });
 }
+/* ---------- Wochen-/Monats-/Jahresübersicht ----------
+   Eine Statistik-Berechnung für drei Zeitraum-Arten, mit Vor-/Zurück-Navigation wie beim
+   Kalender im Tagebuch. "ref" ist je nach Art ein Montags-Datum, "YYYY-MM" oder "YYYY". */
+let statKind = 'week', statRef = null;
+function periodBounds(kind, ref) {
+  if (kind === 'week') { const d = new Date(ref + 'T12:00:00'); d.setDate(d.getDate() + 6); return { from: ref, to: d.toISOString().slice(0, 10) }; }
+  if (kind === 'month') { const [y, m] = ref.split('-').map(Number); return { from: ref + '-01', to: new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10) }; }
+  return { from: ref + '-01-01', to: ref + '-12-31' };
+}
+function periodLabel(kind, ref) {
+  if (kind === 'week') { const b = periodBounds(kind, ref); return wkLabel(b.from) + '–' + wkLabel(b.to); }
+  if (kind === 'month') return new Date(ref + '-01T12:00:00').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+  return ref;
+}
+function currentStatRef(kind) { return kind === 'week' ? weekKey(today()) : kind === 'month' ? today().slice(0, 7) : today().slice(0, 4); }
+function isCurrentPeriod(kind, ref) { return ref === currentStatRef(kind); }
+function statShift(dir) {
+  if (statKind === 'week') { const d = new Date(statRef + 'T12:00:00'); d.setDate(d.getDate() + 7 * dir); statRef = weekKey(d.toISOString().slice(0, 10)); }
+  else if (statKind === 'month') { const [y, m] = statRef.split('-').map(Number); statRef = new Date(Date.UTC(y, m - 1 + dir, 1)).toISOString().slice(0, 7); }
+  else statRef = String(+statRef + dir);
+}
+function periodStats(from, to) {
+  const entries = S.log.filter(l => l.type !== 'befinden' && l.date >= from && l.date <= to);
+  const rpeVals = entries.filter(l => l.rpe).map(l => l.rpe);
+  const kd = { s: 0, r: 0, l: 0 };
+  entries.forEach(l => { if (l.kd) Object.keys(kd).forEach(k => { kd[k] += l.kd[k] || 0; }); });
+  const byType = {};
+  entries.forEach(l => { byType[l.type] = (byType[l.type] || 0) + 1; });
+  return {
+    count: entries.length, min: entries.reduce((a, l) => a + (l.dur || 0), 0),
+    avgRpe: rpeVals.length ? rpeVals.reduce((a, b) => a + b, 0) / rpeVals.length : null,
+    cal: entries.reduce((a, l) => a + (l.cal || 0), 0), kd, byType
+  };
+}
+function statsCard() {
+  if (!statRef) statRef = currentStatRef(statKind);
+  const { from, to } = periodBounds(statKind, statRef);
+  const st = periodStats(from, to);
+  const kdParts = Object.keys(DISC).filter(k => st.kd[k] > 0).map(k => DISC[k].icon + ' ' + (Math.round(st.kd[k] * 10) / 10).toLocaleString('de-DE') + ' km');
+  const typeParts = Object.entries(st.byType).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<span class="badge" style="margin:2px 4px 2px 0">${esc(typeName(t))}: ${n}</span>`);
+  return `<div class="card" style="margin-top:14px">
+    <div class="chips">${[['week', 'Woche'], ['month', 'Monat'], ['year', 'Jahr']].map(([k, l]) => `<button class="chip ${statKind === k ? 'on' : ''}" data-sk="${k}">${l}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn btn-sm" id="statPrev">◀</button>
+      <h3 class="grow" style="text-align:center;margin:0">${esc(periodLabel(statKind, statRef))}</h3>
+      <button class="btn btn-sm" id="statNext" ${isCurrentPeriod(statKind, statRef) ? 'disabled' : ''}>▶</button>
+    </div>
+    ${st.count ? `
+    <div class="stats" style="margin-top:10px">
+      <div class="stat"><b>${st.count}</b><span>Einheiten</span></div>
+      <div class="stat"><b>${fmtMin(st.min)}</b><span>Gesamtzeit</span></div>
+      <div class="stat"><b>${st.avgRpe != null ? (Math.round(st.avgRpe * 10) / 10).toLocaleString('de-DE') : '–'}</b><span>Ø RPE</span></div>
+    </div>
+    ${kdParts.length ? `<p class="small" style="margin-top:10px">${kdParts.join(' · ')}</p>` : ''}
+    ${st.cal ? `<p class="tiny">🔥 ${Math.round(st.cal).toLocaleString('de-DE')} kcal gesamt</p>` : ''}
+    ${typeParts.length ? `<p style="margin-top:8px">${typeParts.join('')}</p>` : ''}
+    ` : '<p class="muted small" style="margin-top:10px">Keine Einheiten in diesem Zeitraum.</p>'}
+  </div>`;
+}
+function wireStatsCard(v) {
+  $$('[data-sk]', v).forEach(b => b.onclick = () => { statKind = b.dataset.sk; statRef = currentStatRef(statKind); route(); });
+  if ($('#statPrev', v)) $('#statPrev', v).onclick = () => { statShift(-1); route(); };
+  if ($('#statNext', v)) $('#statNext', v).onclick = () => { statShift(1); route(); };
+}
 function viewProgress() {
   setTitle('Fortschritt', true);
   const weeks = weekLoads(12), rpeWeeks = weekRPE(12);
@@ -1569,6 +1647,8 @@ function viewProgress() {
       : `<div class="card"><p class="muted small">Noch keine Trainings im Tagebuch – trag ein paar Einheiten ein, dann erscheint hier dein Trainingsumfang.</p></div>`}
     ${rpe ? `<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Empfundene Anstrengung</h3><p class="tiny">Ø RPE pro Woche (1 = sehr leicht, 10 = maximal)</p>
       <div class="chart-wrap" id="rpeWrap">${rpe.svg}</div></div>` : ''}
+    <h2>Statistik</h2>
+    ${statsCard()}
     ${doneTests.length ? `<h2>Leistungs-Tests</h2>${doneTests.map(t => { const r = testResults(t.id); const last = r[r.length - 1];
       return `<a class="item" data-test="${t.id}"><div class="grow"><div class="t">${esc(t.n)}</div><div class="s">${esc(tFmt(t, last.v))} · ${fmtDate(last.date)}</div></div><div class="item-spark">${sparkline(r.map(x => x.v))}</div></a>`; }).join('')}`
       : '<h2>Leistungs-Tests</h2><p class="muted small">Noch keine Testergebnisse – im <a href="#tests">Leistungs-Check</a> eintragen.</p>'}
@@ -1576,6 +1656,7 @@ function viewProgress() {
   $$('[data-test]', v).forEach(el => el.onclick = () => testSheet(el.dataset.test));
   if (vol) wireChartTip($('#volWrap', v), vol);
   if (rpe) wireChartTip($('#rpeWrap', v), rpe);
+  wireStatsCard(v);
 }
 
 /* ================= QR: Kodieren / Teilen ================= */
