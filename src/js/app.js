@@ -206,7 +206,7 @@ function go(h) { if (location.hash === h) route(); else location.hash = h; }
 /* ================= Router ================= */
 const ROUTES = {
   home: viewHome, plans: viewPlans, plan: viewPlan, edit: viewEdit, templates: viewTemplates,
-  lib: viewLib, ex: viewEx, log: viewLog, tests: viewTests, more: viewMore,
+  lib: viewLib, ex: viewEx, log: viewLog, tests: viewTests, fortschritt: viewProgress, more: viewMore,
   scan: viewScan, share: viewShare, workout: viewWorkout, onboard: viewOnboard, safety: viewSafety, profile: viewProfile, beschwerden: viewComplaints, wettkaempfe: viewEvents, arten: viewTypes, bericht: viewReport, kader: viewKader, athlet: viewAthlete, ziele: viewGoals, timer: viewTimer, archiv: viewArchiv
 };
 let pendingImport = null;
@@ -227,7 +227,7 @@ function route() {
   fn(arg);
   window.scrollTo(0, 0);
 }
-function tabOf(n) { return { plan: 'plans', edit: 'plans', templates: 'plans', share: 'plans', ex: 'lib', tests: 'more', safety: 'more', profile: 'more', beschwerden: 'log', wettkaempfe: 'log', arten: 'log', bericht: 'log', kader: 'more', athlet: 'more', ziele: 'home', timer: 'plans', archiv: 'plans' }[n] || n; }
+function tabOf(n) { return { plan: 'plans', edit: 'plans', templates: 'plans', share: 'plans', ex: 'lib', tests: 'more', fortschritt: 'more', safety: 'more', profile: 'more', beschwerden: 'log', wettkaempfe: 'log', arten: 'log', bericht: 'log', kader: 'more', athlet: 'more', ziele: 'home', timer: 'plans', archiv: 'plans' }[n] || n; }
 window.addEventListener('hashchange', route);
 
 function V(html) { $('#view').innerHTML = html; return $('#view'); }
@@ -1250,6 +1250,108 @@ function testSheet(tid) {
   });
 }
 
+/* ================= Fortschritt ================= */
+function weekRPE(n = 12) {
+  const out = []; const mon = new Date(weekKey(today()) + 'T12:00:00');
+  for (let i = n - 1; i >= 0; i--) {
+    const k = new Date(mon); k.setDate(mon.getDate() - 7 * i); const key = k.toISOString().slice(0, 10);
+    const vals = S.log.filter(l => weekKey(l.date) === key && l.type !== 'befinden' && l.rpe).map(l => l.rpe);
+    out.push({ key, avg: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null });
+  }
+  return out;
+}
+function niceMax(v) { if (v <= 0) return 60; const mag = Math.pow(10, Math.floor(Math.log10(v))); const n = v / mag; const step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10; return step * mag; }
+function wkLabel(key) { return new Date(key + 'T12:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }); }
+/* Balken wachsen von der Grundlinie, oben abgerundet, unten eckig (siehe Chart-Richtlinien) */
+function roundedTopPath(x, y, w, h, r) {
+  if (h <= 0) return ''; r = Math.max(0, Math.min(r, w / 2, h));
+  return `M${x},${y + h} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + w - r},${y} Q${x + w},${y} ${x + w},${y + r} L${x + w},${y + h} Z`;
+}
+function volumeChart(weeks) {
+  const W = 320, H = 150, PL = 30, PR = 6, PT = 10, PB = 22;
+  const plotW = W - PL - PR, plotH = H - PT - PB;
+  const max = niceMax(Math.max(1, ...weeks.map(w => w.min)));
+  const n = weeks.length, slot = plotW / n, barW = Math.min(24, slot * 0.6);
+  const y0 = PT + plotH;
+  const bars = weeks.map((w, i) => {
+    const h = w.min / max * plotH; const x = PL + i * slot + (slot - barW) / 2; const y = y0 - h;
+    return `<path class="mark" data-i="${i}" d="${roundedTopPath(x, y, barW, h, 4)}" fill="var(--chart)"></path>`;
+  }).join('');
+  const grid = [0, .5, 1].map(f => { const y = y0 - f * plotH;
+    return `<line class="chart-grid" x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}"/><text class="chart-axis" x="${PL - 5}" y="${y + 3}" text-anchor="end">${Math.round(max * f)}</text>`; }).join('');
+  const everyNth = Math.ceil(n / 5);
+  const labels = weeks.map((w, i) => (i % everyNth === 0 || i === n - 1)
+    ? `<text class="chart-axis" x="${PL + i * slot + slot / 2}" y="${H - 6}" text-anchor="middle">${wkLabel(w.key)}</text>` : '').join('');
+  return {
+    svg: `<svg viewBox="0 0 ${W} ${H}" class="chart-svg">${grid}${bars}${labels}</svg>`,
+    tip: i => `KW ab ${wkLabel(weeks[i].key)} · ${fmtMin(weeks[i].min)} · ${weeks[i].count} Einheit${weeks[i].count === 1 ? '' : 'en'}`
+  };
+}
+function rpeChart(weeks) {
+  const W = 320, H = 150, PL = 22, PR = 6, PT = 10, PB = 22;
+  const plotW = W - PL - PR, plotH = H - PT - PB;
+  const n = weeks.length, slot = plotW / n;
+  const x = i => PL + i * slot + slot / 2;
+  const y = val => PT + plotH - (val - 1) / 9 * plotH; // RPE-Skala 1–10
+  const grid = [1, 5.5, 10].map(val => `<line class="chart-grid" x1="${PL}" y1="${y(val)}" x2="${W - PR}" y2="${y(val)}"/><text class="chart-axis" x="${PL - 5}" y="${y(val) + 3}" text-anchor="end">${Math.round(val)}</text>`).join('');
+  const segs = []; let cur = [];
+  weeks.forEach((w, i) => { if (w.avg == null) { if (cur.length) segs.push(cur); cur = []; } else cur.push([x(i), y(w.avg), i]); });
+  if (cur.length) segs.push(cur);
+  const lines = segs.map(seg => `<polyline points="${seg.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="var(--chart)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+  const dots = segs.flat().map(([px, py, i]) => `<circle class="mark" data-i="${i}" cx="${px}" cy="${py}" r="5" fill="var(--chart)" stroke="var(--card)" stroke-width="2"/>`).join('');
+  const everyNth = Math.ceil(n / 5);
+  const labels = weeks.map((w, i) => (i % everyNth === 0 || i === n - 1)
+    ? `<text class="chart-axis" x="${x(i)}" y="${H - 6}" text-anchor="middle">${wkLabel(w.key)}</text>` : '').join('');
+  return {
+    svg: `<svg viewBox="0 0 ${W} ${H}" class="chart-svg">${grid}${lines}${dots}${labels}</svg>`,
+    tip: i => `KW ab ${wkLabel(weeks[i].key)} · Ø RPE ${weeks[i].avg == null ? '–' : (Math.round(weeks[i].avg * 10) / 10).toLocaleString('de-DE')}`
+  };
+}
+/* Tippen auf einen Balken/Punkt zeigt den Wert (Touch-Äquivalent zu Hover); Tippen daneben blendet ihn wieder aus. */
+function wireChartTip(wrap, chart) {
+  if (!wrap || !chart) return;
+  let tipEl = null;
+  const hide = () => { if (tipEl) tipEl.classList.remove('on'); };
+  wrap.addEventListener('click', e => {
+    const mark = e.target.closest('.mark');
+    if (!mark) return hide();
+    e.stopPropagation();
+    if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'chart-tip'; wrap.appendChild(tipEl); }
+    tipEl.textContent = chart.tip(+mark.dataset.i);
+    const r = mark.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    let left = r.left + r.width / 2 - wr.left;
+    tipEl.style.left = left + 'px';
+    tipEl.style.top = (r.top - wr.top) + 'px';
+    tipEl.classList.add('on');
+    const tr = tipEl.getBoundingClientRect();   // nach dem Rendern: nicht über den Kartenrand hinausragen
+    if (tr.left < wr.left) left += wr.left - tr.left; else if (tr.right > wr.right) left -= tr.right - wr.right;
+    tipEl.style.left = left + 'px';
+  });
+  $('#view').addEventListener('click', e => { if (!wrap.contains(e.target)) hide(); });
+}
+function viewProgress() {
+  setTitle('Fortschritt', true);
+  const weeks = weekLoads(12), rpeWeeks = weekRPE(12);
+  const hasLog = S.log.some(l => l.type !== 'befinden');
+  const vol = hasLog ? volumeChart(weeks) : null;
+  const rpe = rpeWeeks.some(w => w.avg != null) ? rpeChart(rpeWeeks) : null;
+  const doneTests = TESTS.filter(t => testResults(t.id).length);
+  const v = V(`
+    <p class="small muted" style="margin-top:6px">Dein Trainingsumfang, deine Belastung und deine Testergebnisse über die Zeit.</p>
+    ${hasLog ? `<div class="card"><h3 style="margin-top:0">Trainingsumfang</h3><p class="tiny">Minuten pro Woche, letzte 12 Wochen</p>
+      <div class="chart-wrap" id="volWrap">${vol.svg}</div></div>`
+      : `<div class="card"><p class="muted small">Noch keine Trainings im Tagebuch – trag ein paar Einheiten ein, dann erscheint hier dein Trainingsumfang.</p></div>`}
+    ${rpe ? `<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Empfundene Anstrengung</h3><p class="tiny">Ø RPE pro Woche (1 = sehr leicht, 10 = maximal)</p>
+      <div class="chart-wrap" id="rpeWrap">${rpe.svg}</div></div>` : ''}
+    ${doneTests.length ? `<h2>Leistungs-Tests</h2>${doneTests.map(t => { const r = testResults(t.id); const last = r[r.length - 1];
+      return `<a class="item" data-test="${t.id}"><div class="grow"><div class="t">${esc(t.n)}</div><div class="s">${esc(tFmt(t, last.v))} · ${fmtDate(last.date)}</div></div><div class="item-spark">${sparkline(r.map(x => x.v))}</div></a>`; }).join('')}`
+      : '<h2>Leistungs-Tests</h2><p class="muted small">Noch keine Testergebnisse – im <a href="#tests">Leistungs-Check</a> eintragen.</p>'}
+  `);
+  $$('[data-test]', v).forEach(el => el.onclick = () => testSheet(el.dataset.test));
+  if (vol) wireChartTip($('#volWrap', v), vol);
+  if (rpe) wireChartTip($('#rpeWrap', v), rpe);
+}
+
 /* ================= QR: Kodieren / Teilen ================= */
 /* QR-Format 2: Plan -> JSON -> LZ-komprimiert (Bytes) -> Base44 (nur QR-Alphanumerik-Zeichen, ohne Leerzeichen).
    Alphanumerik-Modus + Fehlerkorrektur L + max. ~440 Zeichen je Code = höchstens Version 11 (61 × 61 Module):
@@ -1531,6 +1633,7 @@ function viewMore() {
   const p = S.profile; const standalone = isStandalone();
   const v = V(`
     <a class="item" href="#profile"><div class="grow"><div class="t">Profil</div><div class="s">${esc(p.name || 'ohne Namen')} · ${SPORTS[p.sport] ? SPORTS[p.sport].name : ''} · ${esc((LEVELS[p.level] || '').split(' (')[0])}</div></div>${CHEV}</a>
+    <a class="item" href="#fortschritt"><div class="grow"><div class="t">📈 Fortschritt</div><div class="s">Trainingsumfang, Belastung und Testergebnisse über die Zeit</div></div>${CHEV}</a>
     <a class="item" href="#tests"><div class="grow"><div class="t">⏱ Leistungs-Check</div><div class="s">Schwimm-, Rad-, Lauf- und Athletiktests mit Verlauf</div></div>${CHEV}</a>
     <a class="item" href="#ziele"><div class="grow"><div class="t">🎯 Ziele</div><div class="s">${activeGoals().length} aktiv · ${S.goals.filter(g => g.done).length} erreicht</div></div>${CHEV}</a>
     <a class="item" href="#bericht"><div class="grow"><div class="t">📤 Wochenbericht an Trainer</div><div class="s">Per QR-Code oder Text-Code, du entscheidest, was übertragen wird</div></div>${CHEV}</a>
