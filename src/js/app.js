@@ -207,7 +207,7 @@ function go(h) { if (location.hash === h) route(); else location.hash = h; }
 const ROUTES = {
   home: viewHome, plans: viewPlans, plan: viewPlan, edit: viewEdit, templates: viewTemplates,
   lib: viewLib, ex: viewEx, log: viewLog, tests: viewTests, fortschritt: viewProgress, more: viewMore,
-  scan: viewScan, share: viewShare, workout: viewWorkout, onboard: viewOnboard, safety: viewSafety, profile: viewProfile, beschwerden: viewComplaints, wettkaempfe: viewEvents, arten: viewTypes, bericht: viewReport, kader: viewKader, athlet: viewAthlete, ziele: viewGoals, timer: viewTimer, archiv: viewArchiv
+  scan: viewScan, share: viewShare, workout: viewWorkout, onboard: viewOnboard, safety: viewSafety, profile: viewProfile, beschwerden: viewComplaints, wettkaempfe: viewEvents, arten: viewTypes, bericht: viewReport, kader: viewKader, athlet: viewAthlete, ziele: viewGoals, timer: viewTimer, archiv: viewArchiv, impressum: viewImpressum
 };
 let pendingImport = null;
 let pendingArchiv = null;
@@ -227,7 +227,7 @@ function route() {
   fn(arg);
   window.scrollTo(0, 0);
 }
-function tabOf(n) { return { plan: 'plans', edit: 'plans', templates: 'plans', share: 'plans', ex: 'lib', tests: 'more', fortschritt: 'more', safety: 'more', profile: 'more', beschwerden: 'log', wettkaempfe: 'log', arten: 'log', bericht: 'log', kader: 'more', athlet: 'more', ziele: 'home', timer: 'plans', archiv: 'plans' }[n] || n; }
+function tabOf(n) { return { plan: 'plans', edit: 'plans', templates: 'plans', share: 'plans', ex: 'lib', tests: 'more', fortschritt: 'more', safety: 'more', profile: 'more', beschwerden: 'log', wettkaempfe: 'log', arten: 'log', bericht: 'log', kader: 'more', athlet: 'more', ziele: 'home', timer: 'plans', archiv: 'plans', impressum: 'more' }[n] || n; }
 window.addEventListener('hashchange', route);
 
 function V(html) { $('#view').innerHTML = html; return $('#view'); }
@@ -1976,6 +1976,7 @@ function viewMore() {
     <button class="btn btn-danger btn-block" id="wipe">Alle Daten löschen</button>
     <p class="tiny" style="margin-top:16px">Alle Daten liegen ausschließlich auf diesem Gerät (Browser-Speicher). Beim Löschen der Browserdaten gehen sie verloren – mache gelegentlich eine Datensicherung.<br>
     TriTeam · Version ${APP_VERSION} · Beispiellogo · Enthält jsQR (Apache-2.0), qrcode-generator (MIT), lz-string (MIT).</p>
+    <a class="item" href="#impressum" style="margin-top:8px"><div class="grow"><div class="t">Impressum</div></div>${CHEV}</a>
   `);
   if ($('#inst', v)) $('#inst', v).onclick = showInstall;
   $('#trMode', v).onchange = async e => {
@@ -2037,6 +2038,34 @@ function viewSafety() {
     <div class="card"><h3>🍝 Essen &amp; Trinken</h3><p>Iss ausreichend und regelmäßig und trink genug – besonders an Trainingstagen. Keine Diäten, keine Nahrungsergänzungsmittel ohne ärztlichen Rat.</p></div>
     <div class="card"><h3>💬 Sprich darüber</h3><p>Wenn du dich dauernd erschöpft fühlst, Druck spürst oder die Freude verlierst: Sprich mit deiner Lehrkraft, deinen Eltern oder der Schulpsychologie.</p></div>
     <div class="card"><h3>RPE-Skala (Anstrengung)</h3>${RPE_LABELS.slice(1).map((l, i) => `<div class="small"><b>${i + 1}</b> – ${esc(l)}</div>`).join('')}</div>`);
+}
+
+/* ================= Impressum =================
+   VORLAGE, kein fertiges Rechtsdokument: Platzhalter unten durch echte Angaben ersetzen,
+   bevor die App live geht. Rechtsgrundlage (Deutschland, Privatperson, unentgeltlich):
+   § 5 DDG (Digitale-Dienste-Gesetz, hat seit 14.5.2024 das TMG abgelöst). Im Zweifel gilt:
+   ein Impressum aufzunehmen schadet nie - es weglassen, obwohl es noetig waere, schon
+   (Abmahnrisiko). Das ersetzt keine Rechtsberatung; bei Unsicherheit anwaltlich pruefen
+   lassen. Eine Datenschutzerklaerung ist ein separates Thema und hier nicht enthalten. */
+function viewImpressum() {
+  setTitle('Impressum', true);
+  const ph = (id, label) => `<span class="badge warn" data-ph="${id}" title="Platzhalter - bitte ersetzen">${label}</span>`;
+  V(`<div class="card warn small"><b>⚠️ Vorlage, kein fertiges Impressum.</b> Die rot markierten Felder sind Platzhalter und müssen vor der Veröffentlichung durch echte Angaben ersetzt werden (in <code>src/js/app.js</code>, Funktion <code>viewImpressum()</code>). Das ist keine Rechtsberatung.</div>
+    <div class="card"><h3 style="margin-top:0">Angaben gemäß § 5 DDG</h3>
+      <p>${ph('name', '[Vollständiger Vor- und Nachname]')}<br>${ph('str', '[Straße und Hausnummer]')}<br>${ph('plz', '[PLZ und Ort]')}<br>Deutschland</p>
+      <h3>Kontakt</h3>
+      <p>E-Mail: ${ph('mail', '[deine-email@beispiel.de]')}</p>
+      <h3>Verantwortlich für den Inhalt</h3>
+      <p>${ph('name2', '[Vollständiger Vor- und Nachname]')} (Anschrift wie oben)</p>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Haftungsausschluss</h3>
+      <p class="small"><b>Haftung für Inhalte:</b> Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+      <p class="small"><b>Haftung für Links:</b> Diese App kann Links zu externen Webseiten Dritter enthalten (z. B. GitHub, Garmin Connect), auf deren Inhalte ich keinen Einfluss habe. Für diese fremden Inhalte kann ich daher keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich.</p>
+      <p class="small"><b>Urheberrecht:</b> Die durch mich erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung.</p>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Hinweis zu Trainingsinhalten</h3>
+      <p class="small">Die in dieser App bereitgestellten Trainingspläne und -hinweise ersetzen keine ärztliche oder sportmedizinische Beratung. Die Nutzung erfolgt auf eigene Verantwortung (siehe auch <a href="#safety">Sicherheit &amp; Gesundheit</a>).</p>
+    </div>`);
 }
 
 /* ================= Start ================= */
