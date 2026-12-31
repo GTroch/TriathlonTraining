@@ -207,7 +207,7 @@ function go(h) { if (location.hash === h) route(); else location.hash = h; }
 const ROUTES = {
   home: viewHome, plans: viewPlans, plan: viewPlan, edit: viewEdit, templates: viewTemplates,
   lib: viewLib, ex: viewEx, log: viewLog, tests: viewTests, fortschritt: viewProgress, more: viewMore,
-  scan: viewScan, share: viewShare, workout: viewWorkout, onboard: viewOnboard, safety: viewSafety, profile: viewProfile, beschwerden: viewComplaints, wettkaempfe: viewEvents, arten: viewTypes, bericht: viewReport, kader: viewKader, athlet: viewAthlete, ziele: viewGoals, timer: viewTimer, archiv: viewArchiv
+  scan: viewScan, share: viewShare, workout: viewWorkout, onboard: viewOnboard, safety: viewSafety, profile: viewProfile, beschwerden: viewComplaints, wettkaempfe: viewEvents, arten: viewTypes, bericht: viewReport, kader: viewKader, athlet: viewAthlete, ziele: viewGoals, timer: viewTimer, archiv: viewArchiv, impressum: viewImpressum, datenschutz: viewDatenschutz
 };
 let pendingImport = null;
 let pendingArchiv = null;
@@ -227,7 +227,7 @@ function route() {
   fn(arg);
   window.scrollTo(0, 0);
 }
-function tabOf(n) { return { plan: 'plans', edit: 'plans', templates: 'plans', share: 'plans', ex: 'lib', tests: 'more', fortschritt: 'more', safety: 'more', profile: 'more', beschwerden: 'log', wettkaempfe: 'log', arten: 'log', bericht: 'log', kader: 'more', athlet: 'more', ziele: 'home', timer: 'plans', archiv: 'plans' }[n] || n; }
+function tabOf(n) { return { plan: 'plans', edit: 'plans', templates: 'plans', share: 'plans', ex: 'lib', tests: 'more', fortschritt: 'more', safety: 'more', profile: 'more', beschwerden: 'log', wettkaempfe: 'log', arten: 'log', bericht: 'log', kader: 'more', athlet: 'more', ziele: 'home', timer: 'plans', archiv: 'plans', impressum: 'more', datenschutz: 'more' }[n] || n; }
 window.addEventListener('hashchange', route);
 
 function V(html) { $('#view').innerHTML = html; return $('#view'); }
@@ -1976,6 +1976,8 @@ function viewMore() {
     <button class="btn btn-danger btn-block" id="wipe">Alle Daten löschen</button>
     <p class="tiny" style="margin-top:16px">Alle Daten liegen ausschließlich auf diesem Gerät (Browser-Speicher). Beim Löschen der Browserdaten gehen sie verloren – mache gelegentlich eine Datensicherung.<br>
     TriTeam · Version ${APP_VERSION} · Beispiellogo · Enthält jsQR (Apache-2.0), qrcode-generator (MIT), lz-string (MIT).</p>
+    <a class="item" href="#impressum" style="margin-top:8px"><div class="grow"><div class="t">Impressum</div></div>${CHEV}</a>
+    <a class="item" href="#datenschutz"><div class="grow"><div class="t">Datenschutz</div></div>${CHEV}</a>
   `);
   if ($('#inst', v)) $('#inst', v).onclick = showInstall;
   $('#trMode', v).onchange = async e => {
@@ -2037,6 +2039,66 @@ function viewSafety() {
     <div class="card"><h3>🍝 Essen &amp; Trinken</h3><p>Iss ausreichend und regelmäßig und trink genug – besonders an Trainingstagen. Keine Diäten, keine Nahrungsergänzungsmittel ohne ärztlichen Rat.</p></div>
     <div class="card"><h3>💬 Sprich darüber</h3><p>Wenn du dich dauernd erschöpft fühlst, Druck spürst oder die Freude verlierst: Sprich mit deiner Lehrkraft, deinen Eltern oder der Schulpsychologie.</p></div>
     <div class="card"><h3>RPE-Skala (Anstrengung)</h3>${RPE_LABELS.slice(1).map((l, i) => `<div class="small"><b>${i + 1}</b> – ${esc(l)}</div>`).join('')}</div>`);
+}
+
+/* ================= Impressum & Datenschutz =================
+   VORLAGEN, keine fertigen Rechtsdokumente: Platzhalter unten durch echte Angaben ersetzen,
+   bevor die App live geht. Rechtsgrundlage (Deutschland, Privatperson, unentgeltlich):
+   § 5 DDG (Digitale-Dienste-Gesetz, hat seit 14.5.2024 das TMG abgelöst) fürs Impressum,
+   Art. 13 DSGVO für die Datenschutzerklärung. Im Zweifel gilt: lieber aufnehmen als weglassen
+   (Abmahnrisiko). Das ersetzt keine Rechtsberatung; bei Unsicherheit anwaltlich pruefen lassen -
+   insbesondere wenn die App im Schulkontext mit Minderjaehrigen eingesetzt wird (dort ggf.
+   zusaetzliche Vorgaben der Schule/des Schultraegers bzw. eines Datenschutzbeauftragten). */
+const LEGAL = { name: 'Gerhard Troch', str: 'Eckener Str. 1', plz: '84375 Kirchdorf a. Inn', mail: 'gerhadel@web.de' };
+/* Platzhalter (Form "[...]") werden als "noch auszufüllen" markiert; sobald echte Werte
+   eingetragen sind, verschwindet die Markierung automatisch - keine zwei Stellen zu pflegen. */
+const legalPh = (label) => /^\[.*\]$/.test(label) ? `<span class="badge warn" title="Platzhalter - bitte ersetzen">${label}</span>` : esc(label);
+const legalFilled = () => !Object.values(LEGAL).some(v => /^\[.*\]$/.test(v));
+function viewImpressum() {
+  setTitle('Impressum', true);
+  V(`<div class="card warn small">${legalFilled()
+    ? '<b>⚠️ Vorlage, kein fertiges Impressum.</b> Inhaltlich nicht anwaltlich geprüft - bei Unsicherheit Rechtsberatung einholen.'
+    : '<b>⚠️ Vorlage, kein fertiges Impressum.</b> Die markierten Felder sind Platzhalter und müssen vor der Veröffentlichung durch echte Angaben ersetzt werden (in <code>src/js/app.js</code>, Konstante <code>LEGAL</code>). Das ist keine Rechtsberatung.'}</div>
+    <div class="card"><h3 style="margin-top:0">Angaben gemäß § 5 DDG</h3>
+      <p>${legalPh(LEGAL.name)}<br>${legalPh(LEGAL.str)}<br>${legalPh(LEGAL.plz)}<br>Deutschland</p>
+      <h3>Kontakt</h3>
+      <p>E-Mail: ${legalPh(LEGAL.mail)}</p>
+      <h3>Verantwortlich für den Inhalt</h3>
+      <p>${legalPh(LEGAL.name)} (Anschrift wie oben)</p>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Haftungsausschluss</h3>
+      <p class="small"><b>Haftung für Inhalte:</b> Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+      <p class="small"><b>Haftung für Links:</b> Diese App kann Links zu externen Webseiten Dritter enthalten (z. B. GitHub, Garmin Connect), auf deren Inhalte ich keinen Einfluss habe. Für diese fremden Inhalte kann ich daher keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich.</p>
+      <p class="small"><b>Urheberrecht:</b> Die durch mich erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung.</p>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Hinweis zu Trainingsinhalten</h3>
+      <p class="small">Die in dieser App bereitgestellten Trainingspläne und -hinweise ersetzen keine ärztliche oder sportmedizinische Beratung. Die Nutzung erfolgt auf eigene Verantwortung (siehe auch <a href="#safety">Sicherheit &amp; Gesundheit</a>).</p>
+    </div>
+    <p class="small" style="margin-top:8px"><a href="#datenschutz">→ Datenschutzerklärung</a></p>`);
+}
+function viewDatenschutz() {
+  setTitle('Datenschutz', true);
+  V(`<div class="card warn small">${legalFilled()
+    ? '<b>⚠️ Vorlage, keine fertige Datenschutzerklärung.</b> Inhaltlich nicht anwaltlich geprüft - bei Einsatz mit minderjährigen Schülerinnen/Schülern zusätzlich mit der Schule/dem Datenschutzbeauftragten abstimmen.'
+    : '<b>⚠️ Vorlage, keine fertige Datenschutzerklärung.</b> Platzhalter wie beim <a href="#impressum">Impressum</a> ersetzen (Konstante <code>LEGAL</code> in <code>src/js/app.js</code>). Keine Rechtsberatung - bei Einsatz mit minderjährigen Schülerinnen/Schülern zusätzlich mit der Schule/dem Datenschutzbeauftragten abstimmen.'}</div>
+    <div class="card"><h3 style="margin-top:0">Verantwortlicher</h3>
+      <p>${legalPh(LEGAL.name)}<br>${legalPh(LEGAL.str)}<br>${legalPh(LEGAL.plz)}<br>Deutschland<br>E-Mail: ${legalPh(LEGAL.mail)}</p></div>
+    <div class="card"><h3 style="margin-top:0">Grundsätzliches: Alle Daten bleiben auf deinem Gerät</h3>
+      <p class="small">Profil, Trainingspläne, Tagebuch, Testergebnisse, Beschwerden und Einstellungen werden ausschließlich im Browser-Speicher deines Geräts abgelegt (localStorage, zusätzlich eine IndexedDB-Kopie als Absicherung gegen Datenverlust). Diese Daten werden zu keinem Zeitpunkt an einen Server übertragen - ich als Verantwortlicher habe keinen Zugriff darauf und keine Möglichkeit, sie einzusehen. Es gibt kein Nutzerkonto und keine Cloud-Synchronisierung.</p></div>
+    <div class="card"><h3 style="margin-top:0">Besondere Kategorien personenbezogener Daten</h3>
+      <p class="small">Wenn du freiwillig Angaben zu Schlaf, Energie, Schmerzen oder Beschwerden einträgst, verarbeitet die App damit gesundheitsbezogene Daten (Art. 9 DSGVO). Auch diese verlassen dein Gerät nicht von selbst - sie werden nur dann sichtbar für Dritte, wenn du sie aktiv über einen Wochenbericht teilst (siehe unten).</p></div>
+    <div class="card"><h3 style="margin-top:0">Hosting (GitHub Pages)</h3>
+      <p class="small">Diese Seite wird über GitHub Pages (GitHub Inc. bzw. GitHub B.V.) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten (u. a. IP-Adresse, Zeitpunkt, abgerufene Datei, Browser-Kennung) in Server-Logs. Das liegt außerhalb meines Einflusses; Details siehe die <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p></div>
+    <div class="card"><h3 style="margin-top:0">Planarchiv</h3>
+      <p class="small">Zum Laden der vom Trainer bereitgestellten Pläne ruft die App statische Dateien von GitHub Pages ab. Ist die reguläre Übersichtsdatei einmal nicht erreichbar, fragt sie ersatzweise die öffentliche GitHub-API ab - auch dabei wird deine IP-Adresse an GitHub übertragen, aber keine deiner Trainingsdaten.</p></div>
+    <div class="card"><h3 style="margin-top:0">Wochenbericht an den Trainer</h3>
+      <p class="small">Teilst du einen Wochenbericht, überträgst du die von dir ausgewählten Daten direkt per QR-Code oder Text-Code an das Gerät deines Trainers bzw. deiner Lehrkraft - ohne einen zwischengeschalteten Server. Du entscheidest selbst, was im Bericht enthalten ist. Für die weitere Verarbeitung auf Seiten des Trainers (z. B. im Trainer-Modus dieser App) ist der Trainer bzw. die Schule verantwortlich.</p></div>
+    <div class="card"><h3 style="margin-top:0">Keine Cookies, kein Tracking</h3>
+      <p class="small">Diese App verwendet keine Cookies, keine Analyse- oder Tracking-Tools und keine Werbung.</p></div>
+    <div class="card"><h3 style="margin-top:0">Speicherdauer &amp; deine Rechte</h3>
+      <p class="small">Da alle Daten ausschließlich bei dir liegen, übst du deine Rechte auf Auskunft, Berichtigung und Datenübertragbarkeit direkt über die App aus: Ansehen und Bearbeiten jederzeit im Tagebuch, vollständige Kopie über „Sicherung teilen/speichern“ (Mehr → App &amp; Daten). Dein Recht auf Löschung übst du über den Button „Alle Daten löschen“ an derselben Stelle aus - danach sind die Daten auf diesem Gerät unwiederbringlich entfernt. Es gibt kein serverseitiges Backup, das darüber hinaus fortbesteht.</p></div>
+    <div class="card"><h3 style="margin-top:0">Beschwerderecht</h3>
+      <p class="small">Du hast das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z. B. bei der für ${legalPh(LEGAL.plz)} zuständigen Landesdatenschutzbehörde.</p></div>`);
 }
 
 /* ================= Start ================= */
