@@ -2049,11 +2049,16 @@ function viewSafety() {
    (Abmahnrisiko). Das ersetzt keine Rechtsberatung; bei Unsicherheit anwaltlich pruefen lassen -
    insbesondere wenn die App im Schulkontext mit Minderjaehrigen eingesetzt wird (dort ggf.
    zusaetzliche Vorgaben der Schule/des Schultraegers bzw. eines Datenschutzbeauftragten). */
-const LEGAL = { name: '[Vollständiger Vor- und Nachname]', str: '[Straße und Hausnummer]', plz: '[PLZ und Ort]', mail: '[deine-email@beispiel.de]' };
-const legalPh = (label) => `<span class="badge warn" title="Platzhalter - bitte ersetzen">${label}</span>`;
+const LEGAL = { name: 'Gerhard Troch', str: 'Eckener Str. 1', plz: '84375 Kirchdorf a. Inn', mail: 'gerhadel@web.de' };
+/* Platzhalter (Form "[...]") werden als "noch auszufüllen" markiert; sobald echte Werte
+   eingetragen sind, verschwindet die Markierung automatisch - keine zwei Stellen zu pflegen. */
+const legalPh = (label) => /^\[.*\]$/.test(label) ? `<span class="badge warn" title="Platzhalter - bitte ersetzen">${label}</span>` : esc(label);
+const legalFilled = () => !Object.values(LEGAL).some(v => /^\[.*\]$/.test(v));
 function viewImpressum() {
   setTitle('Impressum', true);
-  V(`<div class="card warn small"><b>⚠️ Vorlage, kein fertiges Impressum.</b> Die markierten Felder sind Platzhalter und müssen vor der Veröffentlichung durch echte Angaben ersetzt werden (in <code>src/js/app.js</code>, Konstante <code>LEGAL</code> ganz oben im Abschnitt „Impressum &amp; Datenschutz“ - gilt für beide Seiten). Das ist keine Rechtsberatung.</div>
+  V(`<div class="card warn small">${legalFilled()
+    ? '<b>⚠️ Vorlage, kein fertiges Impressum.</b> Inhaltlich nicht anwaltlich geprüft - bei Unsicherheit Rechtsberatung einholen.'
+    : '<b>⚠️ Vorlage, kein fertiges Impressum.</b> Die markierten Felder sind Platzhalter und müssen vor der Veröffentlichung durch echte Angaben ersetzt werden (in <code>src/js/app.js</code>, Konstante <code>LEGAL</code>). Das ist keine Rechtsberatung.'}</div>
     <div class="card"><h3 style="margin-top:0">Angaben gemäß § 5 DDG</h3>
       <p>${legalPh(LEGAL.name)}<br>${legalPh(LEGAL.str)}<br>${legalPh(LEGAL.plz)}<br>Deutschland</p>
       <h3>Kontakt</h3>
@@ -2073,7 +2078,9 @@ function viewImpressum() {
 }
 function viewDatenschutz() {
   setTitle('Datenschutz', true);
-  V(`<div class="card warn small"><b>⚠️ Vorlage, keine fertige Datenschutzerklärung.</b> Platzhalter wie beim <a href="#impressum">Impressum</a> ersetzen (Konstante <code>LEGAL</code> in <code>src/js/app.js</code>). Keine Rechtsberatung - bei Einsatz mit minderjährigen Schülerinnen/Schülern zusätzlich mit der Schule/dem Datenschutzbeauftragten abstimmen.</div>
+  V(`<div class="card warn small">${legalFilled()
+    ? '<b>⚠️ Vorlage, keine fertige Datenschutzerklärung.</b> Inhaltlich nicht anwaltlich geprüft - bei Einsatz mit minderjährigen Schülerinnen/Schülern zusätzlich mit der Schule/dem Datenschutzbeauftragten abstimmen.'
+    : '<b>⚠️ Vorlage, keine fertige Datenschutzerklärung.</b> Platzhalter wie beim <a href="#impressum">Impressum</a> ersetzen (Konstante <code>LEGAL</code> in <code>src/js/app.js</code>). Keine Rechtsberatung - bei Einsatz mit minderjährigen Schülerinnen/Schülern zusätzlich mit der Schule/dem Datenschutzbeauftragten abstimmen.'}</div>
     <div class="card"><h3 style="margin-top:0">Verantwortlicher</h3>
       <p>${legalPh(LEGAL.name)}<br>${legalPh(LEGAL.str)}<br>${legalPh(LEGAL.plz)}<br>Deutschland<br>E-Mail: ${legalPh(LEGAL.mail)}</p></div>
     <div class="card"><h3 style="margin-top:0">Grundsätzliches: Alle Daten bleiben auf deinem Gerät</h3>
