@@ -1165,10 +1165,31 @@ function distributionHtml(weeks = 4) {
     <p class="tiny">Verglichen werden Einheiten, nicht Minuten – eine lange Radausfahrt verdrängt so nicht das kurze Athletiktraining.</p></div>`;
 }
 
+/* Letztes Training als Erfolgserlebnis oben im Tagebuch - dieselbe "hero"-Kartenoptik wie der
+   aktive Plan auf der Startseite, damit es sofort als etwas Besonderes auffällt, nicht nur als
+   ein weiterer Listeneintrag. Bewusst ohne Vorwurf bei laengerer Pause, nur ein sanfter Impuls. */
+function relativeDay(d) {
+  const diff = Math.round((new Date(today()) - new Date(d)) / 864e5);
+  if (diff <= 0) return 'Heute'; if (diff === 1) return 'Gestern'; if (diff <= 6) return 'vor ' + diff + ' Tagen';
+  return fmtDate(d);
+}
+function lastSessionHero() {
+  const last = S.log.find(l => l.type !== 'befinden'); if (!last) return '';
+  const diff = Math.round((new Date(today()) - new Date(last.date)) / 864e5);
+  const msg = diff <= 0 ? 'Stark – heute schon erledigt! 💪' : diff === 1 ? 'Gestern dabei gewesen – weiter so!' : diff <= 3 ? 'Gut gemacht – bleib dran!' : 'Bereit fürs nächste Training? 👀';
+  const xl = extraLine(last), pl = paceLine(last);
+  return `<div class="card hero" style="cursor:pointer" data-log="${last.id}">
+    <div class="muted small" style="opacity:.75">Letztes Training · ${relativeDay(last.date)}</div>
+    <h3 style="margin:4px 0">${esc(entryTitle(last))}</h3>
+    <p class="small" style="opacity:.85">${last.dur} min${last.rpe ? ' · RPE ' + last.rpe : ''}${xl ? ' · ' + xl : ''}${pl ? ' · ' + pl : ''}</p>
+    <p class="small" style="margin-top:6px">${msg}</p>
+  </div>`;
+}
 function viewLog() {
   setTitle('Trainingstagebuch', false);
   const w = weekLoads(8); const max = Math.max(1, ...w.map(x => x.load)); const warn = loadWarning();
   const v = V(`
+    ${lastSessionHero()}
     <div class="card"><div class="row"><h3 class="grow">Belastung pro Woche</h3><span class="tiny">RPE × Minuten</span></div>
       <div class="bars">${w.map((x, i) => `<div class="bar ${i === 7 ? 'cur' : ''}" title="${x.load}"><span>${x.load || ''}</span><i style="height:${x.load / max * 80}%"></i><span>${new Date(x.key + 'T12:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })}</span></div>`).join('')}</div>
       <p class="tiny">Zählt alle Einheiten – auch Verein, Wettkampf und Schulsport.</p></div>
