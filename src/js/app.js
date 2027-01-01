@@ -201,6 +201,7 @@ function setTitle(t, back) {
 }
 $('#backBtn').onclick = () => history.length > 1 ? history.back() : go('#home');
 $('#scanBtn').onclick = () => go('#scan');
+$('#fab').onclick = () => manualLog();
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
 
 /* ================= Router ================= */
@@ -222,6 +223,7 @@ function route() {
   if (!S.profile.onboarded && name !== 'onboard' && name !== 'safety') { location.replace('#onboard'); return; }
   const fn = ROUTES[name] || viewHome;
   document.body.classList.toggle('workout', name === 'workout' || name === 'onboard');
+  document.body.classList.toggle('no-fab', name === 'home');   // Home hat die Schnellaktion schon oben im Raster
   $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === tabOf(name)));
   $('#view').innerHTML = '';
   fn(arg);
