@@ -2560,7 +2560,7 @@ function fileToPlans(obj) {
 }
 function importPlanFile() {
   openModal(`<h3>📄 Plan-Datei importieren</h3>
-    <p class="small muted">Für Plan-Dateien (.json), z. B. aus dem Claude-Projekt, aus dem Planarchiv oder aus der AVG-Leistungsteam-App exportiert.</p>
+    <p class="small muted">Für Plan-Dateien (.json), z. B. aus dem Claude-Projekt, aus dem Planarchiv oder aus TriTeam selbst exportiert (Plan → „Als Datei“).</p>
     <label class="btn btn-dark btn-block" for="pfFile">Datei auswählen</label><input type="file" id="pfFile" accept=".json,.txt,application/json,text/plain" hidden>
     <details class="card small"><summary><b>Oder Text einfügen</b></summary><textarea id="pfText" placeholder='{ "format": "avg-plan", ... }' style="margin-top:8px;min-height:140px"></textarea>
       <button class="btn btn-sm btn-dark" id="pfGo" style="margin-top:6px">Importieren</button></details>
