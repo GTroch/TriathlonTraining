@@ -448,11 +448,15 @@ async function doBackup() {
   S.lastBackup = today(); S.lastBackupLogCount = S.log.length; save(); toast('Sicherung gespeichert ✓'); route();
 }
 
+/* Serien-Flamme: je laenger die Serie, desto mehr Flammen - derselbe spielerische
+   Belohnungs-Trick wie bei bekannten Lern-/Fitness-Apps, ohne neue Datenquelle. */
+function streakFlame(n) { return n >= 8 ? '🔥🔥🔥' : n >= 4 ? '🔥🔥' : n >= 1 ? '🔥' : ''; }
 function viewHome() {
   setTitle('TriTeam', false);
   const p = S.profile; const plan = S.activePlan && S.plans.find(x => x.id === S.activePlan.id);
   const wk = weekLoads(1)[0]; const sp = SPORTS[p.sport];
-  let streak = 0; { const ws = weekLoads(12).reverse(); if (!ws[0].count) ws.shift(); for (const w of ws) { if (w.count) streak++; else break; } }
+  const last12 = weekLoads(12);
+  let streak = 0; { const ws = last12.slice().reverse(); if (!ws[0].count) ws.shift(); for (const w of ws) { if (w.count) streak++; else break; } }
   const warn = loadWarning(), ewarn = energyWarning(), act = activeComplaints();
   const tip = SAFETY_TIPS[S.tip % SAFETY_TIPS.length];
   let planHtml;
@@ -478,8 +482,9 @@ function viewHome() {
     <div class="stats">
       <div class="stat"><b>${wk.count}</b><span>Einheiten diese Woche</span></div>
       <div class="stat"><b>${wk.min}</b><span>Minuten</span></div>
-      <div class="stat"><b>${streak}</b><span>Wochen in Folge</span></div>
+      <div class="stat"><b>${streak}${streakFlame(streak) ? ' ' + streakFlame(streak) : ''}</b><span>Wochen in Folge</span></div>
     </div>
+    <div class="streak-row" title="Trainingswochen der letzten 12 Wochen (aktuelle Woche rechts)">${last12.map((w, i) => `<span class="streak-dot ${w.count ? 'on' : ''} ${i === last12.length - 1 ? 'cur' : ''}"></span>`).join('')}</div>
     ${(() => { const k = kmOfWeek(wk.key); const f = v => v ? (Math.round(v * 10) / 10).toLocaleString('de-DE') : '–';
       return `<div class="stats" style="margin-top:8px">${Object.keys(DISC).map(d => `<div class="stat"><b>${f(k[d])}</b><span>${DISC[d].icon} km</span></div>`).join('')}</div>`; })()}
     ${warn ? `<div class="card warn small">⚠️ ${esc(warn)}</div>` : ''}
