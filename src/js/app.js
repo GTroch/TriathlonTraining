@@ -1961,22 +1961,27 @@ function viewMore() {
   const p = S.profile; const standalone = isStandalone();
   const v = V(`
     <a class="item" href="#profile"><div class="grow"><div class="t">Profil</div><div class="s">${esc(p.name || 'ohne Namen')} · ${SPORTS[p.sport] ? SPORTS[p.sport].name : ''} · ${esc((LEVELS[p.level] || '').split(' (')[0])}</div></div>${CHEV}</a>
+
+    <h2>Training &amp; Fortschritt</h2>
     <a class="item" href="#fortschritt"><div class="grow"><div class="t">📈 Fortschritt</div><div class="s">Trainingsumfang, Belastung und Testergebnisse über die Zeit</div></div>${CHEV}</a>
     <a class="item" href="#tests"><div class="grow"><div class="t">⏱ Leistungs-Check</div><div class="s">Schwimm-, Rad-, Lauf- und Athletiktests mit Verlauf</div></div>${CHEV}</a>
     <a class="item" href="#ziele"><div class="grow"><div class="t">🎯 Ziele</div><div class="s">${activeGoals().length} aktiv · ${S.goals.filter(g => g.done).length} erreicht</div></div>${CHEV}</a>
-    <a class="item" href="#bericht"><div class="grow"><div class="t">📤 Wochenbericht an Trainer</div><div class="s">Per QR-Code oder Text-Code, du entscheidest, was übertragen wird</div></div>${CHEV}</a>
     <a class="item" href="#wettkaempfe"><div class="grow"><div class="t">🏆 Wettkämpfe</div><div class="s">Planen, Ergebnisse eintragen</div></div>${CHEV}</a>
     <a class="item" href="#arten"><div class="grow"><div class="t">🎨 Trainingsarten</div><div class="s">Eigene Arten für das Tagebuch</div></div>${CHEV}</a>
     <a class="item" href="#templates"><div class="grow"><div class="t">📋 Planvorlagen</div><div class="s">Triathlon, Schwimmen, Radfahren, Laufen</div></div>${CHEV}</a>
+
+    <h2>Sicherheit &amp; Erinnerungen</h2>
     <a class="item" href="#safety"><div class="grow"><div class="t">❤️ Sicherheit &amp; Gesundheit</div><div class="s">Die wichtigsten Regeln</div></div>${CHEV}</a>
-    <h2>Für Lehrkräfte &amp; Trainer</h2>
+    <label class="item" style="cursor:pointer"><div class="grow"><div class="t">🔔 Trainingserinnerung</div><div class="s">Erinnert dich, wenn für heute ein Training ansteht und du noch nichts eingetragen hast</div></div><input type="checkbox" id="remMode" style="width:auto" ${S.settings && S.settings.reminder ? 'checked' : ''}></label>
+    <p class="tiny">${!('Notification' in window) ? '⚠️ Dieser Browser unterstützt keine Benachrichtigungen.' : 'Ohne eigenen Server kann die Erinnerung nicht von selbst aufwachen – sie erscheint, sobald du die App an einem Trainingstag öffnest. Am zuverlässigsten, wenn die App installiert ist und im Hintergrund offen bleibt.'}</p>
+
+    <h2>Trainer &amp; Team</h2>
+    <a class="item" href="#bericht"><div class="grow"><div class="t">📤 Wochenbericht an Trainer</div><div class="s">Per QR-Code oder Text-Code, du entscheidest, was übertragen wird</div></div>${CHEV}</a>
     <label class="item" style="cursor:pointer"><div class="grow"><div class="t">👥 Trainer-Modus</div><div class="s">Wochenberichte der Schüler empfangen und auswerten</div></div><input type="checkbox" id="trMode" style="width:auto" ${S.profile.trainer ? 'checked' : ''}></label>
     ${S.profile.trainer ? `<a class="item" href="#kader"><div class="grow"><div class="t">👥 Kader (${S.kader.length})</div><div class="s">Übersicht mit Ampel je Athlet</div></div>${CHEV}</a>` : ''}
     <a class="item" href="#share-all"><div class="grow"><div class="t">▣ Alle Pläne per QR teilen</div><div class="s">${S.plans.length} Pläne in einem Code-Paket</div></div>${CHEV}</a>
     <p class="small muted">Einzelne Pläne teilst du in der Planansicht über „Per QR teilen“. Plan erstellen → teilen → Schüler scannen. Fertig.</p>
-    <h2>Erinnerungen</h2>
-    <label class="item" style="cursor:pointer"><div class="grow"><div class="t">🔔 Trainingserinnerung</div><div class="s">Erinnert dich, wenn für heute ein Training ansteht und du noch nichts eingetragen hast</div></div><input type="checkbox" id="remMode" style="width:auto" ${S.settings && S.settings.reminder ? 'checked' : ''}></label>
-    <p class="tiny">${!('Notification' in window) ? '⚠️ Dieser Browser unterstützt keine Benachrichtigungen.' : 'Ohne eigenen Server kann die Erinnerung nicht von selbst aufwachen – sie erscheint, sobald du die App an einem Trainingstag öffnest. Am zuverlässigsten, wenn die App installiert ist und im Hintergrund offen bleibt.'}</p>
+
     <h2>Bildschirm</h2>
     <div class="card small">
       <label class="f" for="setAwake" style="margin-top:0">Bildschirm anlassen</label>
@@ -1985,6 +1990,7 @@ function viewMore() {
       <select id="setDim" ${kaSettings().awake === 'off' ? 'disabled' : ''}>${[[1, '1 Minute ohne Berührung'], [2, '2 Minuten ohne Berührung'], [5, '5 Minuten ohne Berührung'], [0, 'nie abdunkeln']].map(([m, l]) => `<option value="${m}" ${kaSettings().dim === m ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <p class="tiny" style="margin-top:8px">${HAS_WAKELOCK ? '✓ Dieses Gerät unterstützt das Anlassen des Bildschirms.' : '⚠️ Dieser Browser kann den Bildschirm nicht anlassen. Abhilfe: in den Handy-Einstellungen die automatische Bildschirmsperre verlängern.'} Während der Timer läuft, wird nicht abgedunkelt. Ein angelassener Bildschirm braucht mehr Akku.</p>
     </div>
+
     <h2>App &amp; Daten</h2>
     ${standalone ? '<p class="small">✓ App ist auf diesem Gerät installiert.</p>' : '<button class="btn btn-primary btn-block" id="inst">📲 App aufs Handy installieren</button>'}
     <button class="btn btn-block" id="appUpd" style="margin-top:8px">🔄 Nach Update suchen <span class="tiny">(installiert: Version ${APP_VERSION})</span></button>
@@ -1997,7 +2003,9 @@ function viewMore() {
     <button class="btn btn-danger btn-block" id="wipe">Alle Daten löschen</button>
     <p class="tiny" style="margin-top:16px">Alle Daten liegen ausschließlich auf diesem Gerät (Browser-Speicher). Beim Löschen der Browserdaten gehen sie verloren – mache gelegentlich eine Datensicherung.<br>
     TriTeam · Version ${APP_VERSION} · Beispiellogo · Enthält jsQR (Apache-2.0), qrcode-generator (MIT), lz-string (MIT).</p>
-    <a class="item" href="#impressum" style="margin-top:8px"><div class="grow"><div class="t">Impressum</div></div>${CHEV}</a>
+
+    <h2>Rechtliches</h2>
+    <a class="item" href="#impressum"><div class="grow"><div class="t">Impressum</div></div>${CHEV}</a>
     <a class="item" href="#datenschutz"><div class="grow"><div class="t">Datenschutz</div></div>${CHEV}</a>
   `);
   if ($('#inst', v)) $('#inst', v).onclick = showInstall;
